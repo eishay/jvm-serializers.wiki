@@ -22,23 +22,23 @@ Methodology:
  * Run each test 100 times and report the best result.
  * Look at the code for more details. [http://code.google.com/p/thrift-protobuf-compare/source/browse/branches/kannan/tpc/src/serializers/BenchmarkRunner.java?r=206 BenchmarkRunner.java]
 
-Tool Versions ([http://code.google.com/p/thrift-protobuf-compare/source/browse/?r=187#svn/branches/kannan/tpc/lib lib/]):
- * <a href="http://code.google.com/p/protobuf/> protobuf 2.3.0</a>
- * <a href="http://incubator.apache.org/thrift/> thrift 0.2.0</a>
- * <a href="http://hadoop.apache.org/avro/> avro 1.3.2</a>
- * <a href="http://code.google.com/p/kryo/> kryo 1.0</a>
- * <a href="http://hessian.caucho.com/> hessian 4.0.3</a>
- * <a href="http://activemq.apache.org/activemq-protobuf> 1.1-SNAPSHOT
- * <a href="http://scala-lang.org/> scala 2.8.0-rc1</a>
- * <a href="http://github.com/harrah/sbinary> sbinary 0.3.1-SNAPSHOT</a>
- * <a href="http://code.google.com/p/google-gson/> google-gson 1.4</a>
- * <a href="http://jackson.codehaus.org/> jackson 1.5.1</a>
- * <a href="http://javolution.org/>javolution 5.2.6</a>
- * <a href="http://code.google.com/p/protostuff/> protostuff 1.0.0.M0</a>
- * <a href="http://woodstox.codehaus.org/> woodstox 4.0.7</a>
- * <a href="http://www.cowtowncoder.com/hatchery/aalto/index.html> aalto 0.9.5</a>
- * <a href="http://fi.dev.java.net/> fast-infoset 1.2.6</a>
- * <a href="http://xstream.codehaus.org/> xstream 1.3.1</a>
+Tool Versions (<a href="http://code.google.com/p/thrift-protobuf-compare/source/browse/?r=187#svn/branches/kannan/tpc/lib"> lib/</a>]):
+ * <a href="http://code.google.com/p/protobuf/"> protobuf 2.3.0</a>
+ * <a href="http://incubator.apache.org/thrift/"> thrift 0.2.0</a>
+ * <a href="http://hadoop.apache.org/avro/"> avro 1.3.2</a>
+ * <a href="http://code.google.com/p/kryo/"> kryo 1.0</a>
+ * <a href="http://hessian.caucho.com/"> hessian 4.0.3</a>
+ * <a href="http://activemq.apache.org/activemq-protobuf"> 1.1-SNAPSHOT
+ * <a href="http://scala-lang.org/"> scala 2.8.0-rc1</a>
+ * <a href="http://github.com/harrah/sbinary"> sbinary 0.3.1-SNAPSHOT</a>
+ * <a href="http://code.google.com/p/google-gson/"> google-gson 1.4</a>
+ * <a href="http://jackson.codehaus.org/"> jackson 1.5.1</a>
+ * <a href="http://javolution.org/">javolution 5.2.6</a>
+ * <a href="http://code.google.com/p/protostuff/"> protostuff 1.0.0.M0</a>
+ * <a href="http://woodstox.codehaus.org/"> woodstox 4.0.7</a>
+ * <a href="http://www.cowtowncoder.com/hatchery/aalto/index.html"> aalto 0.9.5</a>
+ * <a href="http://fi.dev.java.net/"> fast-infoset 1.2.6</a>
+ * <a href="http://xstream.codehaus.org/"> xstream 1.3.1</a>
 
 <h1>Charts</h1> 
 
@@ -87,7 +87,7 @@ Object creation is not so meaningful since it takes in average 100 nano to creat
 
 Times are in nanoseconds, sizes are in bytes.
 <pre>
-                         create     ser   +same   deser   +shal   +deep   total   size  +dfl
+                         create     ser   same   deser   shal   deep   total   size  dfl
 protobuf                    376    4402    2225    2217    2288    2374    6777    239   149
 thrift                      307    4243    3959    4652    4750    4931    9174    349   195
 thrift-compact              306    4151    3688    4973    5070    5277    9428    240   149
