@@ -1,3 +1,5 @@
+For discussions please use <a href="http://groups.google.com/group/java-serialization-benchmarking"> the java serialization benchmarking google group</a>.
+
 h1. Benchmarks
 
 *WARNING*: Benchmarks can be misleading.
