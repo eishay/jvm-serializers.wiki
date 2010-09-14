@@ -175,7 +175,7 @@ protobuf/activemq-alt:
  * We use the "alternative" bindings generator, which parses the input on-demand (i.e. when the fields are actually accessed).
 
 protostuff:
- * simple java pojos that write to various formats efficiently (binary,protobuf,json,xml,yaml) 
+ * simple java pojos that serialize to various formats efficiently (binary,protobuf,json,xml,yaml) 
 
 thrift (Apache Thrift):
  * Very similar to protobuf.
