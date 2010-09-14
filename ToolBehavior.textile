@@ -69,6 +69,13 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td>binary, json</td>
 </tr>
 <tr>
+   <td>protobuf/protostuff-core</td>
+   <td>yes</td>
+   <td>schema+gen</td>
+   <td></td>
+   <td>binary, json</td>
+</tr>
+<tr>
    <td>avro</td>
    <td>yes</td>
    <td>schema+gen</td>
