@@ -2,7 +2,7 @@ h1. Benchmarks
 
 *WARNING*: Benchmarks can be misleading.
  * These tests use a specific data value ([[TestValue]]).  A different data value will yield different results.
- * The tools have different sets of features ([[ToolConfig]]).  Some of these features make things safer or easier, but come with a performance cost.
+ * The tools don't all do the exact same thing ([[ToolBehavior]]).  Some of them take shortcuts to improve performance; some of them require the programmer to do more work, etc.
  * Different hardware and software environments will yield different results.
  * We don't take memory usage into account.
 
