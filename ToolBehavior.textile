@@ -73,7 +73,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td>yes</td>
    <td>schema+gen</td>
    <td></td>
-   <td>binary, protobuf, json, xml</td>
+   <td>binary, protobuf, json, xml, yaml</td>
 </tr>
 <tr>
    <td>avro</td>
@@ -174,8 +174,8 @@ protobuf/activemq-alt:
  * Java-only protobuf-format-compatible implementation from the ActiveMQ project.
  * We use the "alternative" bindings generator, which parses the input on-demand (i.e. when the fields are actually accessed).
 
-protobuf/protostuff-core:
- * simple java pojos that writes to various formats efficiently (protobuf,json,etc) 
+protostuff:
+ * simple java pojos that write to various formats efficiently (binary,protobuf,json,xml,yaml) 
 
 thrift (Apache Thrift):
  * Very similar to protobuf.
