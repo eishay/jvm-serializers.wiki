@@ -92,7 +92,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
 <tr>
    <td>json/jackson-databind</td>
    <td>yes</td>
-   <td></td>
+   <td>optional annotate</td>
    <td></td>
    <td>json</td>
 </tr>
@@ -192,8 +192,8 @@ avro (Apache Avro):
 
 json/jackson:
  * Lots of hand-written serialization code: "JsonJackson.java, lines 62-292":http://github.com/eishay/jvm-serializers/blob/377276e9a6132b08723133a954f34cbca84b23a8/tpc/src/serializers/JsonJackson.java#L62-292 , with additional support code in "FieldMapping.java":http://github.com/eishay/jvm-serializers/blob/377276e9a6132b08723133a954f34cbca84b23a8/tpc/src/data/media/FieldMapping.java 
- * Uses _abbreviated names_.
- * "json/jackson-databind" uses automatic serialization and full names.
+ * Uses full names (earlier versions used abbreviated names)
+ * "json/jackson-databind" uses automatic serialization, with default settings (no custom annotations or configuration)
 
 xml/javolution:
  * Hand-written serialization code: "JavolutionXml.java, lines 59-181":http://github.com/eishay/jvm-serializers/blob/377276e9a6132b08723133a954f34cbca84b23a8/tpc/src/serializers/JavolutionXml.java#L59-181 
@@ -204,3 +204,7 @@ xstream:
  * The "+c" variants use a hand-written conversion function with _abbreviated names_.  "XStream.java, lines 110-257":http://github.com/eishay/jvm-serializers/blob/377276e9a6132b08723133a954f34cbca84b23a8/tpc/src/serializers/XStream.java#L110-257
  * "xml/xstream" uses XStream's own XML reader/writer.
  * The "xml/...-xstream" variants use various StAX implementations to do the XML reading/writing.
+
+xml-manual/woodstox, xml-manual/aalto:
+  * Use hand-written manual serialization code on top of StAX implementation (woodstox, aalto)
+  * Full names
