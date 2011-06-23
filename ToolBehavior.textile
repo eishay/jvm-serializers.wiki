@@ -1,3 +1,4 @@
+
 Performance numbers are useful, but they can be misleading.  For example:
  * some tools perform more safety checks than others -- these checks might be worth the performance hit
  * some tools will let you serialize your own hand-written Java classes; others require that you use Java classes generated from a schema file
@@ -48,6 +49,13 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td>binary</td>
 </tr>
 <tr>
+   <td>kryo-manual</td>
+   <td></td>
+   <td></td>
+   <td>manual</td>
+   <td>binary</td>
+</tr>
+<tr>
    <td>protobuf</td>
    <td>yes</td>
    <td>schema+gen</td>
@@ -73,7 +81,21 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td>yes</td>
    <td>schema+gen</td>
    <td></td>
-   <td>binary, protobuf, json, xml, yaml</td>
+   <td>protostuff, protobuf, json, smile</td>
+</tr>
+<tr>
+   <td>protostuff-manual</td>
+   <td>yes</td>
+   <td></td>
+   <td>manual</td>
+   <td>protostuff, protobuf, json, smile</td>
+</tr>
+<tr>
+   <td>protostuff-runtime</td>
+   <td>yes</td>
+   <td></td>
+   <td></td>
+   <td>protostuff, protobuf, json, smile</td>
 </tr>
 <tr>
    <td>avro</td>
@@ -83,18 +105,18 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td>binary, json</td>
 </tr>
 <tr>
-   <td>json/jackson</td>
+   <td>jackson</td>
    <td>yes</td>
    <td></td>
    <td>manual++</td>
-   <td>json+abbrev</td>
+   <td>json, smile</td>
 </tr>
 <tr>
-   <td>json/jackson-databind</td>
+   <td>jackson-databind</td>
    <td>yes</td>
    <td>optional annotate</td>
    <td></td>
-   <td>json</td>
+   <td>json, smile</td>
 </tr>
 <tr>
    <td>xml/javolution</td>
@@ -163,7 +185,8 @@ java-manual:
 kryo:
  * We register each class with Kryo, an optional step that improves performance. "Kryo.java, lines 95-100":http://github.com/eishay/jvm-serializers/blob/377276e9a6132b08723133a954f34cbca84b23a8/tpc/src/serializers/Kryo.java#L95-100
  * The "kryo-opt" test further improves performance by giving the serializer more information about the data values being serialized.  "Kryo.java, lines 105-130":http://github.com/eishay/jvm-serializers/blob/377276e9a6132b08723133a954f34cbca84b23a8/tpc/src/serializers/Kryo.java#L105-130
- * Can be configured to use custom serialization code, but we use the default Kryo serialization code.
+ * the regular variant uses the default Kryo serialization code(runtime databind).
+ * the manual variant contains custom handwritten serialization code.
 
 protobuf (Google Protocol Buffers):
  * The generated data classes are relatively heavy-weight.  Data values are immutable and are built by "Builder" objects that check the data for conformance to the schema.  This makes things safer and also accounts for why protobuf's "create" time is so high.
@@ -175,9 +198,11 @@ protobuf/activemq-alt:
  * We use the "alternative" bindings generator, which parses the input on-demand (i.e. when the fields are actually accessed).
 
 protostuff:
- * serialization api that enforces forward-backward compatibility for pojos
- * supported formats are: protostuff(native), protobuf, json, xml, yaml(ser only)
- * the regular variant serializes code-generated pojos whereas the runtime variant serializes existing pojos.
+ * serialization api with built-in forward-backward compatibility for pojos
+ * formats featured on the benchmark: protostuff(native), protobuf, json, smile
+ * the regular variant serializes code-generated(schema) pojos, compiled from protostuff-compiler
+ * the runtime variant serializes the existing pojos(databind) found in tpc/src/data.
+ * the manual variant contains handwritten schema w/c looks like the generated schema, but with no autoboxing of singular primitive types.
    Note that there is a difference in serialized size for both variants because tpc/src/data/media/Media.java has an extra boolean field "hasBitrate" w/c explains the 2-byte difference(1-byte for the varint and 1-byte for the boolean value).
 
 thrift (Apache Thrift):
