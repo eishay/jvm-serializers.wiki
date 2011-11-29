@@ -56,6 +56,7 @@ Tool Versions (<a href="https://github.com/eishay/jvm-serializers/tree/c7e3d2a70
  * <a href="http://javolution.org/">javolution 5.5.1</a>
  * <a href="http://flexjson.sourceforge.net/">Flexjson 2.1</a>
  * <a href="http://goessner.net/articles/JsonPath/">JSONPath (from 2011.06.23 code base)</a>
+ * <a href="http://code.google.com/p/wobly/">Wobly 1.0</a>
 
 
 h2. Charts
