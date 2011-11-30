@@ -55,7 +55,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td>binary</td>
 </tr>
 <tr>
-   <td>Wobly/Wobly-compact</td>
+   <td>wobly/wobly-compact</td>
    <td></td>
    <td>annotate</td>
    <td></td>
