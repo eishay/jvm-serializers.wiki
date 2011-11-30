@@ -1,4 +1,3 @@
-
 Performance numbers are useful, but they can be misleading.  For example:
  * some tools perform more safety checks than others -- these checks might be worth the performance hit
  * some tools will let you serialize your own hand-written Java classes; others require that you use Java classes generated from a schema file
@@ -53,6 +52,13 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td></td>
    <td></td>
    <td>manual</td>
+   <td>binary</td>
+</tr>
+<tr>
+   <td>Wobly/Wobly-compact</td>
+   <td></td>
+   <td>annotate</td>
+   <td></td>
    <td>binary</td>
 </tr>
 <tr>
@@ -233,3 +239,6 @@ xstream:
 xml-manual/woodstox, xml-manual/aalto:
   * Use hand-written manual serialization code on top of StAX implementation (woodstox, aalto)
   * Full names
+
+wobly:
+  * compact version creates smaller output, sacrificing speed a little (and is done by optional annotation properties)
