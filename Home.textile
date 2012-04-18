@@ -59,6 +59,27 @@ Tool Versions (<a href="https://github.com/eishay/jvm-serializers/tree/b94ae5b0a
  * <a href="http://goessner.net/articles/JsonPath/">JSONPath (from 2011.06.23 code base)</a>
  * <a href="http://code.google.com/p/wobly/">Wobly 1.0</a>
 
+h3. Benchmarking Quirks (concerning the updates starting April 2012)
+* First and foremost, there are no formal rules written for this benchmark.  
+  This allowed authors to deeply optimize their code (going the extra mile without consideration for the other serializers)
+
+* The buffer size being used in the benchmark varies a lot.
+  One small buffer size could not be used by all because these libs need to know the size in advance.
+  1.  Kryo - uses the largest possible size based from the dataset, to not crash.
+
+* The serialization code of most libs here are stateless (no io-related object being re-used), except:
+  1.  Kryo - has internal objects that change based on the content of the serialized message.
+      For example if ever there was resizing on the first trial run, you can be sure that the rest won't be affected (data is static).
+
+      Because other libs don't have state, they deal with it on every run. (allocation/resizing/flushing/etc)
+
+* Finally, most of the libraries here are capable of reading/writing utf8 strings.  In order to accommodate the others that don't, the dataset was limited to using ascii chars only.  
+  With that information, these libs take a shortcut (handles utf8 by default but explicitly disables it just for this benchmark):
+  1.  Kryo - you hand it a utf8 string and it will now fail on deser (previously worked).
+
+  The author did acknowledge these on the mailing list, but insists that it remains as it is.
+  We cannot force any change since technically, there are no formal rules.  
+  Playing nice (and fair) with other serializers doesn't hurt at all.
 
 h2. Charts
 
