@@ -1,6 +1,6 @@
 For discussions please use <a href="http://groups.google.com/group/java-serialization-benchmarking"> the java serialization benchmarking google group</a>.
 
-h1. Benchmarks (2012-04-21)
+h1. Benchmarks (2012-04-27)
 
 *WARNING*: Benchmarks can be misleading.
  * These tests use a specific data value ([[TestValue]]).  A different data value will yield different results.
@@ -42,7 +42,7 @@ Tool Versions (<a href="https://github.com/eishay/jvm-serializers/tree/b94ae5b0a
  * <a href="http://code.google.com/p/google-gson/">google-gson 2.0</a>
  * <a href="http://code.google.com/p/svenson/">svenson 1.4.0</a>
  * <a href="http://json-lib.sourceforge.net/">json-lib 2.4</a>
- * <a href="http://code.alibabatech.com/wiki/display/FastJSON/Home">fastjson 1.1.2</a>
+ * <a href="http://code.alibabatech.com/wiki/display/FastJSON/Home">fastjson 1.1.19</a>
  * <a href="http://code.google.com/p/json-simple/">json-simple 1.1</a>
  * <a href="http://code.google.com/p/json-smart/">json-smart 1.0.8</a>
  * <a href="http://json.org">json.org ref-2011.06.21</a>
@@ -71,26 +71,26 @@ h3. Total Time ("total")
 
 Create an object, serialize it to a byte array, then deserialize it back to an object.
 
-<img src='https://chart.googleapis.com/chart?chtt=total+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x410&chd=t:1473,1547,1658,1774,2118,2173,2326,2333,2389,2426,2462,2916,3503,3867,3877,3881,3994,5159,5205&chds=0,5725.814600000001&chxt=y&chxl=0:|avro-generic|avro|scala%2Fsbinary|thrift|protobuf%2Factivemq%2Balt|thrift-compact|protobuf|msgpack|java-manual|wobly-compact|kryo|wobly|smile%2Fjackson%2Fmanual|kryo-opt|protostuff-runtime|protobuf%2Fprotostuff|protostuff|protostuff-manual|kryo-manual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=total+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x410&chd=t:1443,1594,1653,1716,1746,2126,2217,2329,2334,2355,2369,2908,3351,3766,3800,3870,4000,4975,5361&chds=0,5898.038299999999&chxt=y&chxl=0:|avro-generic|avro|scala%2Fsbinary|protobuf%2Factivemq%2Balt|thrift|thrift-compact|protobuf|msgpack|wobly-compact|kryo|smile%2Fjackson%2Fmanual|wobly|kryo-opt|protostuff-runtime|java-manual|protobuf%2Fprotostuff|protostuff|protostuff-manual|kryo-manual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
 
-<img src='https://chart.googleapis.com/chart?chtt=total+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x563&chd=t:2841,3195,3217,3324,3741,3819,3998,4453,4547,5021,5864,5954,6622,7374,9463,10525,10665,10797,11377,14314,14335,14351,14582,14769,15593,15689,18815,19289,19661,19782,20442,22654,27001,37284,43220,50184,55838,56716,107613,151308,276682&chds=0,304350.849&chxt=y&chxl=0:|json%2Fjsonpath%2Fjson.simple|json%2Fjson-lib-databind|json%2Fargo-manual%2Ftree|scala%2Fjava-built-in|json%2Fflexjson%2Fdatabind|json%2Fjsonij-jpath|json%2Fjsonij-manual%2Ftree|java-built-in|xml%2Fxstream%2Bc|json%2Fsvenson-databind|xml%2Fxstream%2Bc-fastinfo|json%2Fjson.simple%2Fmanual%2Ftree|xml%2Fxstream%2Bc-woodstox|json%2Forg.json%2Fmanual%2Ftree|json%2Fjson.simple%2Fmanual|xml%2Fxstream%2Bc-aalto|xml%2Ffastinfo-manual|xml%2Fjavolution|bson%2Fmongodb|bson%2Fjackson%2Fdatabind|json%2Fgoogle-gson%2Fdatabind|json%2Fgoogle-gson%2Fmanual%2Ftree|hessian|json%2Fgoogle-gson%2Fmanual|xml%2Fjackson%2Fdatabind-aalto|json%2Fjson-smart%2Fmanual%2Ftree|xml%2Fwoodstox-manual|json%2Fjackson%2Ftree-strings|json%2Fjackson%2Fdatabind-strings|xml%2Faalto-manual|json%2Fjackson%2Ftree|json%2Fjackson%2Fdatabind|smile%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|json%2Fprotostuff-manual|smile%2Fprotostuff-runtime|json%2Ffastjson%2Fdatabind|smile%2Fjackson%2Fdb-afterburner|smile%2Fprotostuff-manual|json%2Fjackson%2Fmanual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=7,0,6&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=total+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x563&chd=t:2808,2848,3015,3366,3641,3661,3960,4331,4983,5413,6002,6330,7008,8154,9350,11100,11201,11606,11637,13768,14462,14872,15655,15884,15946,18880,19637,19701,19941,21039,21162,21424,31038,40026,52377,60616,62149,100098,150582,170272,384615&chds=0,423076.58085&chxt=y&chxl=0:|json%2Fjsonpath%2Fjson.simple|json%2Fjson-lib-databind|json%2Fargo-manual%2Ftree|json%2Fflexjson%2Fdatabind|scala%2Fjava-built-in|json%2Fjsonij-jpath|json%2Fjsonij-manual%2Ftree|java-built-in|xml%2Fxstream%2Bc|json%2Fsvenson-databind|json%2Fjson.simple%2Fmanual%2Ftree|xml%2Fxstream%2Bc-fastinfo|json%2Forg.json%2Fmanual%2Ftree|xml%2Fxstream%2Bc-woodstox|json%2Fjson.simple%2Fmanual|bson%2Fmongodb|xml%2Fxstream%2Bc-aalto|xml%2Ffastinfo-manual|xml%2Fjavolution|json%2Fgoogle-gson%2Fmanual%2Ftree|json%2Fgoogle-gson%2Fdatabind|bson%2Fjackson%2Fdatabind|hessian|json%2Fjson-smart%2Fmanual%2Ftree|xml%2Fjackson%2Fdatabind-aalto|json%2Fgoogle-gson%2Fmanual|xml%2Fwoodstox-manual|json%2Fjackson%2Ftree-strings|json%2Fjackson%2Fdatabind-strings|json%2Fjackson%2Ftree|xml%2Faalto-manual|smile%2Fjackson%2Fdatabind|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|json%2Fprotostuff-manual|smile%2Fprotostuff-runtime|smile%2Fjackson%2Fdb-afterburner|smile%2Fprotostuff-manual|json%2Ffastjson%2Fdatabind|json%2Fjackson%2Fmanual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=7,0,6&nonsense=aaa.png'/>
 
 h3. Serialization Time ("ser")
 
 Create an object, serialize it to a byte array.
 
-<img src='https://chart.googleapis.com/chart?chtt=ser+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x410&chd=t:567,573,604,654,796,921,1023,1106,1385,1471,1486,1652,2183,2211,2362,2386,2393,2582,2806&chds=0,3086.8205500000004&chxt=y&chxl=0:|avro-generic|avro|protobuf%2Factivemq%2Balt|thrift|thrift-compact|protobuf|scala%2Fsbinary|java-manual|wobly-compact|wobly|msgpack|kryo|smile%2Fjackson%2Fmanual|kryo-opt|protostuff-runtime|protobuf%2Fprotostuff|kryo-manual|protostuff|protostuff-manual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=ser+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x410&chd=t:576,588,606,622,796,938,962,1020,1020,1349,1455,1464,2110,2188,2224,2349,2389,2561,2838&chds=0,3122.4644&chxt=y&chxl=0:|avro-generic|avro|protobuf%2Factivemq%2Balt|thrift|thrift-compact|scala%2Fsbinary|protobuf|wobly|wobly-compact|msgpack|kryo|smile%2Fjackson%2Fmanual|kryo-opt|java-manual|protostuff-runtime|protobuf%2Fprotostuff|kryo-manual|protostuff|protostuff-manual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
 
-<img src='https://chart.googleapis.com/chart?chtt=ser+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x563&chd=t:1142,1276,1397,1412,1584,1605,1743,1927,1927,2170,2323,2716,2774,3665,3774,3967,4187,4325,4709,5359,5872,6003,6206,6210,6508,6574,6998,7349,8090,8197,8251,8425,8515,8786,9371,9697,26559,41590,42433,44816,128488&chds=0,141337.4413&chxt=y&chxl=0:|json%2Fargo-manual%2Ftree|json%2Fjson-lib-databind|json%2Fjsonij-manual%2Ftree|json%2Fjsonij-jpath|json%2Fflexjson%2Fdatabind|xml%2Fxstream%2Bc-fastinfo|scala%2Fjava-built-in|json%2Forg.json%2Fmanual%2Ftree|json%2Fgoogle-gson%2Fdatabind|json%2Fjsonpath%2Fjson.simple|json%2Fjson.simple%2Fmanual|json%2Fjson.simple%2Fmanual%2Ftree|json%2Fgoogle-gson%2Fmanual%2Ftree|xml%2Ffastinfo-manual|json%2Fjson-smart%2Fmanual%2Ftree|xml%2Fxstream%2Bc|bson%2Fjackson%2Fdatabind|java-built-in|xml%2Fjavolution|json%2Fgoogle-gson%2Fmanual|xml%2Fxstream%2Bc-woodstox|json%2Fsvenson-databind|xml%2Fxstream%2Bc-aalto|bson%2Fmongodb|hessian|xml%2Fjackson%2Fdatabind-aalto|xml%2Fwoodstox-manual|json%2Fjackson%2Ftree-strings|json%2Fjackson%2Fdatabind-strings|json%2Fjackson%2Ftree|json%2Ffastjson%2Fdatabind|xml%2Faalto-manual|smile%2Fjackson%2Fdatabind|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|smile%2Fprotostuff-runtime|json%2Fprotostuff-manual|smile%2Fjackson%2Fdb-afterburner|smile%2Fprotostuff-manual|json%2Fjackson%2Fmanual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=7,0,6&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=ser+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x563&chd=t:1133,1246,1405,1432,1537,1573,1739,1788,1903,1997,2320,2861,2864,3581,3931,4091,4353,4372,5096,5488,6100,6186,6268,6416,6625,6898,6978,7773,8227,8277,8329,8337,8373,8971,9741,9862,26259,38987,43711,44313,131704&chds=0,144874.983&chxt=y&chxl=0:|json%2Fargo-manual%2Ftree|json%2Fjsonij-jpath|json%2Fjsonij-manual%2Ftree|json%2Fjson-lib-databind|json%2Fflexjson%2Fdatabind|xml%2Fxstream%2Bc-fastinfo|scala%2Fjava-built-in|json%2Forg.json%2Fmanual%2Ftree|json%2Fgoogle-gson%2Fdatabind|json%2Fjson.simple%2Fmanual|json%2Fjson.simple%2Fmanual%2Ftree|json%2Fjsonpath%2Fjson.simple|json%2Fgoogle-gson%2Fmanual%2Ftree|xml%2Ffastinfo-manual|xml%2Fxstream%2Bc|json%2Fjson-smart%2Fmanual%2Ftree|xml%2Fjavolution|java-built-in|xml%2Fxstream%2Bc-woodstox|bson%2Fjackson%2Fdatabind|json%2Fgoogle-gson%2Fmanual|json%2Fsvenson-databind|xml%2Fxstream%2Bc-aalto|bson%2Fmongodb|hessian|xml%2Fwoodstox-manual|xml%2Fjackson%2Fdatabind-aalto|json%2Fjackson%2Ftree-strings|json%2Fjackson%2Fdatabind-strings|json%2Fjackson%2Ftree|xml%2Faalto-manual|json%2Fjackson%2Fdatabind|smile%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|smile%2Fprotostuff-runtime|json%2Ffastjson%2Fdatabind|json%2Fprotostuff-manual|smile%2Fjackson%2Fdb-afterburner|smile%2Fprotostuff-manual|json%2Fjackson%2Fmanual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=7,0,6&nonsense=aaa.png'/>
 
 
 h3. Deserialization Time ("deser+deep")
 
 Often the most expensive operation.  To make a fair comparison, the "+deep" means all fields of the deserialized instances are accessed. This forces lazy deserializers to really do their work, though it adds a small amount of overhead to the other deserializers. The raw data below shows additional measurements for deserialization.
 
-<img src='https://chart.googleapis.com/chart?chtt=deser%2Bdeep+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x410&chd=t:809,861,869,939,979,1084,1119,1251,1283,1292,1303,1322,1483,1495,1504,1530,1811,2399,2576&chds=0,2834.63015&chxt=y&chxl=0:|avro|avro-generic|scala%2Fsbinary|msgpack|thrift-compact|thrift|protobuf%2Factivemq%2Balt|protostuff-runtime|smile%2Fjackson%2Fmanual|protobuf|kryo|kryo-opt|protobuf%2Fprotostuff|protostuff|protostuff-manual|wobly-compact|kryo-manual|wobly|java-manual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=deser%2Bdeep+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x410&chd=t:808,836,865,914,1017,1065,1094,1240,1254,1314,1330,1335,1451,1481,1542,1558,1811,2413,2523&chds=0,2775.5739&chxt=y&chxl=0:|avro-generic|avro|scala%2Fsbinary|msgpack|thrift-compact|protobuf%2Factivemq%2Balt|thrift|kryo|protostuff-runtime|smile%2Fjackson%2Fmanual|kryo-opt|protobuf|protobuf%2Fprotostuff|protostuff|protostuff-manual|wobly-compact|wobly|kryo-manual|java-manual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
 
-<img src='https://chart.googleapis.com/chart?chtt=deser%2Bdeep+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x563&chd=t:1151,1724,1851,1854,2115,2264,2316,2575,2617,3085,3280,3835,4063,4106,4193,4783,5740,5979,6512,6815,7214,7793,7994,8335,8700,10495,10497,10574,10742,10842,11856,13317,15527,16081,18555,18977,30925,32107,47229,118388,268776&chds=0,295653.7738&chxt=y&chxl=0:|json%2Fjsonpath%2Fjson.simple|json%2Fjson-lib-databind|scala%2Fjava-built-in|json%2Fflexjson%2Fdatabind|java-built-in|xml%2Fxstream%2Bc|json%2Fargo-manual%2Ftree|json%2Fsvenson-databind|json%2Fjsonij-jpath|xml%2Fxstream%2Bc-woodstox|json%2Fjson.simple%2Fmanual%2Ftree|json%2Fjson.simple%2Fmanual|xml%2Fxstream%2Bc-fastinfo|xml%2Fxstream%2Bc-aalto|json%2Forg.json%2Fmanual%2Ftree|bson%2Fmongodb|xml%2Fjavolution|json%2Fjsonij-manual%2Ftree|bson%2Fjackson%2Fdatabind|xml%2Ffastinfo-manual|hessian|xml%2Fjackson%2Fdatabind-aalto|json%2Fgoogle-gson%2Fmanual%2Ftree|json%2Fgoogle-gson%2Fdatabind|xml%2Fwoodstox-manual|json%2Fgoogle-gson%2Fmanual|json%2Fjackson%2Ftree-strings|json%2Fjson-smart%2Fmanual%2Ftree|json%2Fjackson%2Fdatabind-strings|xml%2Faalto-manual|json%2Fjackson%2Ftree|json%2Fjackson%2Fdatabind|smile%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|json%2Fprotostuff-manual|smile%2Fprotostuff-runtime|smile%2Fjackson%2Fdb-afterburner|smile%2Fprotostuff-manual|json%2Fjackson%2Fmanual|json%2Ffastjson%2Fdatabind&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=7,0,6&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=deser%2Bdeep+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x563&chd=t:1310,1674,1769,1961,2067,2220,2229,2542,2986,3469,3509,3682,4143,4572,4708,4999,5258,6088,6644,7269,7283,7581,8111,8666,9030,10849,10970,11176,11299,12832,13433,14508,15936,16302,18877,24060,33610,52407,73839,131285,376337&chds=0,413971.66525&chxt=y&chxl=0:|json%2Fjsonpath%2Fjson.simple|json%2Fjson-lib-databind|json%2Fflexjson%2Fdatabind|scala%2Fjava-built-in|java-built-in|xml%2Fxstream%2Bc|json%2Fargo-manual%2Ftree|json%2Fjsonij-jpath|json%2Fsvenson-databind|bson%2Fmongodb|xml%2Fxstream%2Bc-woodstox|json%2Fjson.simple%2Fmanual%2Ftree|json%2Fjson.simple%2Fmanual|xml%2Fxstream%2Bc-fastinfo|json%2Forg.json%2Fmanual%2Ftree|xml%2Fxstream%2Bc-aalto|xml%2Fjavolution|json%2Fjsonij-manual%2Ftree|xml%2Ffastinfo-manual|bson%2Fjackson%2Fdatabind|hessian|xml%2Fjackson%2Fdatabind-aalto|json%2Fgoogle-gson%2Fmanual%2Ftree|json%2Fgoogle-gson%2Fdatabind|xml%2Fwoodstox-manual|json%2Fgoogle-gson%2Fmanual|json%2Fjson-smart%2Fmanual%2Ftree|json%2Fjackson%2Ftree-strings|json%2Fjackson%2Fdatabind-strings|xml%2Faalto-manual|smile%2Fjackson%2Fdatabind|json%2Fjackson%2Ftree|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fprotostuff-manual|json%2Fjackson%2Fdb-afterburner|smile%2Fprotostuff-runtime|smile%2Fjackson%2Fdb-afterburner|smile%2Fprotostuff-manual|json%2Fjackson%2Fmanual|json%2Ffastjson%2Fdatabind&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=7,0,6&nonsense=aaa.png'/>
 
 
 h3. Serialized Size ("size")
@@ -101,7 +101,7 @@ The size of the serialized data.  These numbers may vary depending on the exact 
 
 <img src='https://chart.googleapis.com/chart?chtt=size+%28bytes%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x410&chd=t:216,216,221,221,223,225,233,239,239,239,239,239,240,241,251,255,255,341,349&chds=0,383.90000000000003&chxt=y&chxl=0:|thrift|smile%2Fjackson%2Fmanual|java-manual|scala%2Fsbinary|wobly|protostuff-runtime|thrift-compact|protostuff-manual|protobuf%2Factivemq%2Balt|protostuff|protobuf|protobuf%2Fprotostuff|msgpack|wobly-compact|kryo|avro|avro-generic|kryo-manual|kryo-opt&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
 
-<img src='https://chart.googleapis.com/chart?chtt=size+%28bytes%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x563&chd=t:321,335,338,345,352,377,449,468,468,468,469,478,478,485,485,485,485,485,485,485,485,485,486,487,495,495,495,495,495,495,501,503,504,506,525,525,653,653,683,889,1312&chds=0,1443.2&chxt=y&chxl=0:|scala%2Fjava-built-in|java-built-in|xml%2Fjackson%2Fdatabind-aalto|xml%2Fwoodstox-manual|xml%2Faalto-manual|xml%2Fxstream%2Bc-woodstox|xml%2Fxstream%2Bc-aalto|bson%2Fjackson%2Fdatabind|xml%2Fjavolution|json%2Fflexjson%2Fdatabind|hessian|json%2Fjson.simple%2Fmanual|json%2Fjson-smart%2Fmanual%2Ftree|json%2Fjsonpath%2Fjson.simple|bson%2Fmongodb|json%2Fsvenson-databind|json%2Fjson.simple%2Fmanual%2Ftree|xml%2Fxstream%2Bc|json%2Fgoogle-gson%2Fdatabind|json%2Fjackson%2Ftree-strings|json%2Fjackson%2Ftree|json%2Fjackson%2Fdatabind|json%2Fargo-manual%2Ftree|json%2Fjackson%2Fdatabind-strings|json%2Fjson-lib-databind|json%2Fgoogle-gson%2Fmanual%2Ftree|json%2Fjackson%2Fdb-afterburner|json%2Forg.json%2Fmanual%2Ftree|json%2Fjsonij-jpath|json%2Fjsonij-manual%2Ftree|json%2Fprotostuff-runtime|json%2Fgoogle-gson%2Fmanual|json%2Ffastjson%2Fdatabind|json%2Fjackson%2Fmanual|json%2Fprotostuff-manual|xml%2Ffastinfo-manual|smile%2Fjackson%2Fdb-afterburner|xml%2Fxstream%2Bc-fastinfo|smile%2Fjackson%2Fdatabind|smile%2Fprotostuff-runtime|smile%2Fprotostuff-manual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=7,0,6&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=size+%28bytes%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x563&chd=t:321,335,338,345,352,377,449,468,468,469,478,478,485,485,485,485,485,485,485,485,485,486,486,487,495,495,495,495,495,495,501,503,504,506,525,525,653,653,683,889,1312&chds=0,1443.2&chxt=y&chxl=0:|scala%2Fjava-built-in|java-built-in|xml%2Fjackson%2Fdatabind-aalto|xml%2Fwoodstox-manual|xml%2Faalto-manual|xml%2Fxstream%2Bc-woodstox|xml%2Fxstream%2Bc-aalto|bson%2Fjackson%2Fdatabind|xml%2Fjavolution|json%2Fflexjson%2Fdatabind|hessian|json%2Fjson.simple%2Fmanual|json%2Fjson-smart%2Fmanual%2Ftree|json%2Fjsonpath%2Fjson.simple|bson%2Fmongodb|json%2Fsvenson-databind|json%2Fjson.simple%2Fmanual%2Ftree|xml%2Fxstream%2Bc|json%2Fgoogle-gson%2Fdatabind|json%2Ffastjson%2Fdatabind|json%2Fjackson%2Ftree-strings|json%2Fjackson%2Ftree|json%2Fjackson%2Fdatabind|json%2Fargo-manual%2Ftree|json%2Fjackson%2Fdatabind-strings|json%2Fjson-lib-databind|json%2Fgoogle-gson%2Fmanual%2Ftree|json%2Fjackson%2Fdb-afterburner|json%2Forg.json%2Fmanual%2Ftree|json%2Fjsonij-jpath|json%2Fjsonij-manual%2Ftree|json%2Fprotostuff-runtime|json%2Fgoogle-gson%2Fmanual|json%2Fjackson%2Fmanual|json%2Fprotostuff-manual|xml%2Ffastinfo-manual|smile%2Fjackson%2Fdb-afterburner|xml%2Fxstream%2Bc-fastinfo|smile%2Fjackson%2Fdatabind|smile%2Fprotostuff-runtime|smile%2Fprotostuff-manual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=7,0,6&nonsense=aaa.png'/>
 
 
 h3. Serialization Compressed Size ("size+dfl")
@@ -110,7 +110,7 @@ The size of the serialized data compressed with Java's built-in implementation o
 
 <img src='https://chart.googleapis.com/chart?chtt=size%2Bdfl+%28bytes%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x410&chd=t:130,133,133,133,139,140,146,147,147,148,149,149,149,150,150,151,151,197,244&chds=0,268.40000000000003&chxt=y&chxl=0:|smile%2Fjackson%2Fmanual|thrift|wobly|protostuff-runtime|protostuff-manual|protostuff|protobuf%2Factivemq%2Balt|protobuf|protobuf%2Fprotostuff|thrift-compact|java-manual|scala%2Fsbinary|msgpack|kryo|wobly-compact|avro|kryo-opt|avro-generic|kryo-manual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
 
-<img src='https://chart.googleapis.com/chart?chtt=size%2Bdfl+%28bytes%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x563&chd=t:229,233,235,241,243,244,252,253,253,254,254,255,259,259,259,259,259,261,261,261,263,263,263,264,268,269,269,269,269,273,273,273,278,284,286,286,304,304,313,514,700&chds=0,770.0000000000001&chxt=y&chxl=0:|scala%2Fjava-built-in|java-built-in|hessian|xml%2Fwoodstox-manual|xml%2Faalto-manual|bson%2Fjackson%2Fdatabind|xml%2Fjackson%2Fdatabind-aalto|xml%2Ffastinfo-manual|bson%2Fmongodb|json%2Fflexjson%2Fdatabind|xml%2Fxstream%2Bc-woodstox|xml%2Fxstream%2Bc-aalto|json%2Fjson.simple%2Fmanual|json%2Fjson-smart%2Fmanual%2Ftree|json%2Fjsonpath%2Fjson.simple|json%2Fjson.simple%2Fmanual%2Ftree|json%2Fsvenson-databind|xml%2Fxstream%2Bc-fastinfo|json%2Fargo-manual%2Ftree|json%2Fjson-lib-databind|xml%2Fjavolution|json%2Fjackson%2Fdatabind|json%2Fjackson%2Fdatabind-strings|json%2Fjackson%2Fdb-afterburner|json%2Fjackson%2Ftree-strings|json%2Fgoogle-gson%2Fdatabind|json%2Fjackson%2Ftree|json%2Fgoogle-gson%2Fmanual%2Ftree|json%2Forg.json%2Fmanual%2Ftree|json%2Ffastjson%2Fdatabind|json%2Fjsonij-jpath|json%2Fjsonij-manual%2Ftree|json%2Fgoogle-gson%2Fmanual|json%2Fjackson%2Fmanual|smile%2Fjackson%2Fdb-afterburner|xml%2Fxstream%2Bc|json%2Fprotostuff-runtime|smile%2Fjackson%2Fdatabind|smile%2Fprotostuff-runtime|json%2Fprotostuff-manual|smile%2Fprotostuff-manual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=7,0,6&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=size%2Bdfl+%28bytes%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x563&chd=t:229,233,235,241,243,244,252,253,253,254,254,259,259,259,259,259,261,261,261,262,263,263,263,264,268,269,269,269,269,273,273,273,278,284,286,286,304,304,313,514,700&chds=0,770.0000000000001&chxt=y&chxl=0:|scala%2Fjava-built-in|java-built-in|hessian|xml%2Fwoodstox-manual|xml%2Faalto-manual|bson%2Fjackson%2Fdatabind|xml%2Fjackson%2Fdatabind-aalto|xml%2Ffastinfo-manual|bson%2Fmongodb|json%2Fflexjson%2Fdatabind|xml%2Fxstream%2Bc-woodstox|xml%2Fxstream%2Bc-aalto|json%2Fjson.simple%2Fmanual|json%2Fjson-smart%2Fmanual%2Ftree|json%2Fjsonpath%2Fjson.simple|json%2Fjson.simple%2Fmanual%2Ftree|json%2Fsvenson-databind|xml%2Fxstream%2Bc-fastinfo|json%2Fargo-manual%2Ftree|json%2Fjson-lib-databind|xml%2Fjavolution|json%2Ffastjson%2Fdatabind|json%2Fjackson%2Fdatabind|json%2Fjackson%2Fdatabind-strings|json%2Fjackson%2Fdb-afterburner|json%2Fjackson%2Ftree-strings|json%2Fgoogle-gson%2Fdatabind|json%2Fjackson%2Ftree|json%2Fgoogle-gson%2Fmanual%2Ftree|json%2Forg.json%2Fmanual%2Ftree|json%2Fjsonij-jpath|json%2Fjsonij-manual%2Ftree|json%2Fgoogle-gson%2Fmanual|json%2Fjackson%2Fmanual|smile%2Fjackson%2Fdb-afterburner|xml%2Fxstream%2Bc|json%2Fprotostuff-runtime|smile%2Fjackson%2Fdatabind|smile%2Fprotostuff-runtime|json%2Fprotostuff-manual|smile%2Fprotostuff-manual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=7,0,6&nonsense=aaa.png'/>
 
 
 h3. Object Creation Time ("create")
@@ -119,9 +119,9 @@ Object creation is not so meaningful since it takes in average 100 nano to creat
  * Protobuf and Thrift use the "builder" pattern to create objects, which makes the operation more expensive.
  * Avro stores Strings in UTF8 form.  The time taken to convert from Java "String" values to UTF-8 is included under "create", "ser", "deser+shal", and "deser+deep", which isn't quite representative of real-world usage.  Real code that uses Avro might be able to keep strings in UTF-8 form, thus avoiding the need to convert back and forth (in which case the "ser+same" and "deser" results might be more accurate reflections of Avro's performance).
 
-<img src='https://chart.googleapis.com/chart?chtt=create+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x410&chd=t:67,68,87,89,90,91,91,93,97,100,123,129,137,138,161,163,179,299,490&chds=0,539.470536&chxt=y&chxl=0:|avro-generic|scala%2Fsbinary|protobuf|thrift-compact|thrift|protobuf%2Factivemq%2Balt|avro|protostuff|protobuf%2Fprotostuff|kryo-opt|smile%2Fjackson%2Fmanual|kryo-manual|msgpack|kryo|protostuff-runtime|protostuff-manual|java-manual|wobly|wobly-compact&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=create+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x410&chd=t:68,76,87,88,91,91,92,93,94,98,121,124,138,151,164,168,178,292,503&chds=0,554.0504970000001&chxt=y&chxl=0:|avro-generic|scala%2Fsbinary|thrift-compact|thrift|protobuf|protobuf%2Factivemq%2Balt|protostuff|protobuf%2Fprotostuff|avro|smile%2Fjackson%2Fmanual|kryo-opt|kryo|protostuff-manual|msgpack|java-manual|protostuff-runtime|kryo-manual|wobly|wobly-compact&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
 
-<img src='https://chart.googleapis.com/chart?chtt=create+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x563&chd=t:87,88,89,90,90,90,90,90,92,92,92,93,93,93,94,94,94,94,95,95,95,95,95,95,96,96,97,97,97,98,98,98,98,98,99,100,100,101,103,104,227&chds=0,250.5537045&chxt=y&chxl=0:|scala%2Fjava-built-in|xml%2Ffastinfo-manual|json%2Fjsonpath%2Fjson.simple|xml%2Fxstream%2Bc-woodstox|json%2Fprotostuff-runtime|bson%2Fjackson%2Fdatabind|xml%2Fjavolution|json%2Ffastjson%2Fdatabind|smile%2Fjackson%2Fdb-afterburner|smile%2Fjackson%2Fdatabind|json%2Fjson-smart%2Fmanual%2Ftree|json%2Fgoogle-gson%2Fmanual|hessian|json%2Fargo-manual%2Ftree|json%2Forg.json%2Fmanual%2Ftree|json%2Fjackson%2Ftree|json%2Fjson-lib-databind|json%2Fjackson%2Fdatabind|xml%2Fxstream%2Bc-fastinfo|json%2Fjackson%2Fdb-afterburner|xml%2Fjackson%2Fdatabind-aalto|smile%2Fprotostuff-manual|json%2Fgoogle-gson%2Fmanual%2Ftree|xml%2Fwoodstox-manual|xml%2Faalto-manual|json%2Fgoogle-gson%2Fdatabind|json%2Fjson.simple%2Fmanual|smile%2Fprotostuff-runtime|json%2Fjackson%2Fdatabind-strings|xml%2Fxstream%2Bc|json%2Fjsonij-jpath|json%2Fjsonij-manual%2Ftree|bson%2Fmongodb|json%2Fjson.simple%2Fmanual%2Ftree|xml%2Fxstream%2Bc-aalto|json%2Fjackson%2Fmanual|json%2Fprotostuff-manual|json%2Fflexjson%2Fdatabind|java-built-in|json%2Fsvenson-databind|json%2Fjackson%2Ftree-strings&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=7,0,6&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=create+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x563&chd=t:85,87,88,88,89,89,90,90,91,91,91,91,92,92,92,92,92,92,92,93,93,94,94,94,95,95,95,96,96,96,96,97,97,97,97,97,98,99,99,101,256&chds=0,282.089357&chxt=y&chxl=0:|scala%2Fjava-built-in|json%2Fjson-lib-databind|xml%2Fjavolution|xml%2Faalto-manual|json%2Fjackson%2Fmanual|smile%2Fjackson%2Fdatabind|bson%2Fjackson%2Fdatabind|json%2Fjackson%2Fdatabind-strings|xml%2Fxstream%2Bc-fastinfo|json%2Fprotostuff-runtime|xml%2Fxstream%2Bc|json%2Fgoogle-gson%2Fmanual%2Ftree|json%2Fjackson%2Ftree-strings|xml%2Fjackson%2Fdatabind-aalto|json%2Fflexjson%2Fdatabind|json%2Fargo-manual%2Ftree|hessian|json%2Fgoogle-gson%2Fdatabind|smile%2Fprotostuff-manual|xml%2Fxstream%2Bc-woodstox|json%2Fgoogle-gson%2Fmanual|json%2Fjackson%2Fdb-afterburner|json%2Fjsonij-manual%2Ftree|json%2Forg.json%2Fmanual%2Ftree|xml%2Fwoodstox-manual|json%2Fjackson%2Fdatabind|json%2Fsvenson-databind|json%2Fjson.simple%2Fmanual%2Ftree|xml%2Fxstream%2Bc-aalto|json%2Fjsonpath%2Fjson.simple|bson%2Fmongodb|json%2Fprotostuff-manual|json%2Fjson.simple%2Fmanual|json%2Fjson-smart%2Fmanual%2Ftree|json%2Fjsonij-jpath|java-built-in|json%2Ffastjson%2Fdatabind|smile%2Fjackson%2Fdb-afterburner|smile%2Fprotostuff-runtime|xml%2Ffastinfo-manual|json%2Fjackson%2Ftree&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=7,0,6&nonsense=aaa.png'/>
 
 
 h2. Numbers
@@ -129,66 +129,66 @@ h2. Numbers
 Times are in nanoseconds, sizes are in bytes.
 
 pre.                                 create     ser   +same   deser   +shal   +deep   total   size  +dfl
-java-manual                          87    1653    1589     717     740     809    2462    255   147
-scala/sbinary                       299    2183    1981    1528    1619    1811    3994    255   147
-kryo                                 92    1106    1035    1191    1224    1283    2389    223   140
-kryo-opt                            101     922     852    1154    1205    1252    2174    216   133
-kryo-manual                          93     604     534     765     796     870    1474    216   130
-wobly                                68    1472    1285     793     807     862    2334    251   151
-wobly-compact                        68    1486    1329     878     878     940    2426    225   139
-protobuf                            180    2212    1026    1089    1146    1292    3504    239   149
-protobuf/activemq+alt               138    2394       5       7     728    1484    3878    239   149
-protostuff                          129     574     480     992    1025    1085    1658    239   150
-protostuff-manual                    89     567     496     924     978     980    1547    239   150
-protostuff-runtime                   91     796     691    1225    1286    1323    2119    241   151
-protobuf/protostuff                 123     655     567    1001    1062    1120    1775    239   149
-thrift                              161    2386    2231    1357    1402    1495    3881    349   197
-thrift-compact                      163    2362    2214    1390    1429    1505    3867    240   148
-avro                                138    2582    2454    1563    1975    2577    5159    221   133
-avro-generic                        490    2806    2318    1160    1738    2399    5205    221   133
-msgpack                              92    1385    1170    1454    1446    1531    2916    233   146
-smile/jackson/manual                 97    1023     994    1189    1264    1303    2327    341   244
-java-built-in                        89    6211    5613   33302   33587   33750   39961    889   514
-scala/java-built-in                 228    9371    7997   50555   50592   51254   60625   1312   700
-hessian                              98    4187    3948    7034    7065    7237   11424    501   313
-json/jackson/manual                  90    1143    1085    1597    1624    1724    2867    468   253
-json/jackson/databind                96    1927    1826    2894    2972    3099    5026    485   261
-json/jackson/databind-strings        93    2775    2649    3990    3982    4123    6897    485   261
-json/jackson/db-afterburner          96    1606    1535    2135    2251    2262    3867    485   261
-json/jackson/tree                    96    2717    2652    3302    3370    3461    6178    485   259
-json/jackson/tree-strings            87    3666    3464    4360    4497    4500    8165    485   259
-json/protostuff-manual               90    1412    1335    2064    2109    2169    3581    449   233
-json/protostuff-runtime             101    1743    1659    2448    2477    2534    4277    469   243
-json/google-gson/manual              98    6004    5848    4871    4885    4855   10859    468   253
-json/google-gson/manual/tree         95    8091    8082    6467    6520    6723   14814    485   259
-json/google-gson/databind            95    8516    8345    6017    6145    6213   14728    486   259
-json/svenson-databind                88    5359    5110   15712   15854   16226   21586    495   268
-json/flexjson/databind               90   26560   26234   73162   74021   74329  100888    503   273
-json/json-lib-databind               96   44817   43474  140845  137323  141787  186604    485   263
-json/fastjson/databind               99    2323    2234    1054    1083    1161    3484    468   255
-json/json.simple/manual              94    8251    8117   11103   11316   11670   19921    495   269
-json/json.simple/manual/tree         91    8198    8131   11738   11743   11821   20019    495   269
-json/json-smart/manual/tree          98    6998    6998    4248    4293    4420   11418    495   269
-json/org.json/manual/tree            97    8787    8568   10730   10976   10953   19740    485   259
-json/jsonij-jpath                    93   41590   42766   16186   16451   16019   57610    478   254
-json/jsonij-manual/tree              92   42433   42329    8113    8247    8337   50770    478   254
-json/argo-manual/tree                98  128489  122807   18558   18781   19049  147538    485   263
-json/jsonpath/json.simple           103    8426    8309  354609  353500  343151  351577    495   269
-smile/jackson/databind               98    1927    1833    3037    3197    3251    5178    338   241
-smile/jackson/db-afterburner         99    1398    1357    1920    1976    2018    3416    352   252
-smile/protostuff-manual              95    1277    1190    1660    1677    1734    3011    321   229
-smile/protostuff-runtime             94    1585    1501    1864    1925    1964    3549    335   235
-bson/jackson/databind               100    6508    6003    7473    7498    7636   14145    506   286
-bson/mongodb                         92    4326    4220   15195   14867   14573   18898    495   278
-xml/woodstox-manual                  95    3774    3691    5310    5342    5434    9208    653   304
-xml/aalto-manual                     95    2170    2099    4018    3865    4063    6233    653   304
-xml/fastinfo-manual                 104    7349    7231    7581    7891    7743   15092    377   284
-xml/xstream+c                        93    6575    6088   23359   23968   21612   28187    487   244
-xml/xstream+c-woodstox              102    5873    5192   13274   13239   13450   19322    525   273
-xml/xstream+c-aalto                  91    4709    4117   10431   10436   10655   15364    525   273
-xml/xstream+c-fastinfo               96    9698    8707   10466   10803   10609   20307    345   264
-xml/jackson/databind-aalto           96    3967    3797    6853    6935    7146   11113    683   286
-xml/javolution                      100    6207    6040    8596    8898    9015   15222    504   263
+java-manual                          91     939     866     728     760     808    1747    255   147
+scala/sbinary                       292    2188    1992    1543    1592    1812    4000    255   147
+kryo                                 94    1021     953    1183    1235    1335    2356    223   140
+kryo-opt                             94     963     891    1186    1187    1255    2217    216   133
+kryo-manual                          88     607     536     758     803     836    1443    216   130
+wobly                                76    1465    1289     832     852     865    2330    251   151
+wobly-compact                        69    1455    1250     861     879     914    2370    225   139
+protobuf                            165    2111    1017    1032    1082    1241    3352    239   149
+protobuf/activemq+alt               151    2389       5       7     730    1482    3871    239   149
+protostuff                          139     588     491     973    1016    1065    1653    239   150
+protostuff-manual                    93     577     507     935     959    1017    1594    239   150
+protostuff-runtime                   89     796     721    1260    1280    1331    2127    241   151
+protobuf/protostuff                 124     622     532    1019    1052    1095    1717    239   149
+thrift                              169    2349    2223    1358    1410    1451    3800    349   197
+thrift-compact                      179    2224    2078    1432    1464    1542    3766    240   148
+avro                                121    2562    2420    1389    1861    2414    4975    221   133
+avro-generic                        504    2839    2392    1188    1836    2523    5362    221   133
+msgpack                              91    1350    1136    1455    1511    1558    2908    233   146
+smile/jackson/manual                 98    1020     931    1234    1284    1314    2334    341   244
+java-built-in                        90    6416    5688   33401   33795   33610   40027    889   514
+scala/java-built-in                 256    9742    8235   51694   51254   52407   62149   1312   700
+hessian                              95    4353    4080    7055    7052    7284   11637    501   313
+json/jackson/manual                  99    1134    1083    1571    1586    1675    2809    468   253
+json/jackson/databind                92    1997    1869    2942    2982    2986    4983    485   261
+json/jackson/databind-strings        98    2865    2750    4084    4089    4144    7008    485   261
+json/jackson/db-afterburner          93    1740    1617    2128    2181    2220    3960    485   261
+json/jackson/tree                    85    2861    2728    3313    3397    3470    6331    485   259
+json/jackson/tree-strings            96    3582    3592    4424    4534    4573    8155    485   259
+json/protostuff-manual               91    1432    1353    2058    2127    2229    3662    449   233
+json/protostuff-runtime              97    1788    1704    2463    2493    2543    4331    469   243
+json/google-gson/manual              93    6100    5887    4796    4932    5000   11100    468   253
+json/google-gson/manual/tree         97    8227    8033    6424    6495    6645   14872    485   259
+json/google-gson/databind            95    8373    8254    5876    5963    6089   14462    486   259
+json/svenson-databind                92    5488    5186   15839   16102   15936   21424    495   268
+json/flexjson/databind               96   26260   26325   73483   73960   73839  100099    503   273
+json/json-lib-databind              101   38988   39783  132913  133129  131285  170273    485   263
+json/fastjson/databind               90    1538    1464    1213    1252    1311    2848    486   262
+json/json.simple/manual              91    8337    8407   11043   11103   11300   19637    495   269
+json/json.simple/manual/tree         92    8330    8223   12640   12691   12832   21162    495   269
+json/json-smart/manual/tree          91    6899    6906    4259    4464    4708   11607    495   269
+json/org.json/manual/tree            93    8972    8873   10893   10988   10970   19942    485   259
+json/jsonij-jpath                    90   44314   44703   16098   16419   16303   60616    478   254
+json/jsonij-manual/tree              93   43711   43704    8414    8534    8666   52378    478   254
+json/argo-manual/tree                96  131705  130974   19155   18786   18878  150582    485   263
+json/jsonpath/json.simple            92    8277    8203  373645  374115  376338  384615    495   269
+smile/jackson/databind               98    1904    1838    3277    3457    3510    5414    338   241
+smile/jackson/db-afterburner         89    1405    1336    1872    1904    1961    3366    352   252
+smile/protostuff-manual              94    1246    1163    1672    1727    1769    3016    321   229
+smile/protostuff-runtime             89    1573    1465    1991    2023    2068    3641    335   235
+bson/jackson/databind                98    6187    6025    7561    7508    7582   13768    506   286
+bson/mongodb                         92    4372    4296   14449   13343   14509   18881    495   278
+xml/woodstox-manual                  92    4092    3867    5085    5186    5259    9350    653   304
+xml/aalto-manual                     99    2320    2255    3562    3572    3682    6003    653   304
+xml/fastinfo-manual                  87    7773    7672    7900    7518    8111   15884    377   284
+xml/xstream+c                        97    6979    6261   22324   22572   24060   31039    487   244
+xml/xstream+c-woodstox               94    6269    5566   12804   12870   13433   19702    525   273
+xml/xstream+c-aalto                  92    5097    4545   10342   10763   10849   15946    525   273
+xml/xstream+c-fastinfo               97    9862    9069   10739   10878   11177   21039    345   264
+xml/jackson/databind-aalto           96    3932    3960    7149    7239    7270   11202    683   286
+xml/javolution                      100    6626    6379    8535    8934    9030   15656    504   263
 
 
 Columns:
