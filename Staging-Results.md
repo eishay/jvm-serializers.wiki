@@ -2,7 +2,7 @@ Checking correctness...
 [done]
 Pre-warmup... java-built-in hessian kryo protostuff-runtime avro-generic msgpack json/jackson/databind json/jackson/databind-strings json/jackson/db-afterburner json/google-gson/databind json/svenson-databind json/flexjson/databind json/fastjson/databind smile/jackson/databind smile/jackson/db-afterburner smile/protostuff-runtime bson/jackson/databind xml/xstream+c xml/jackson/databind-aalto
 [done]
-                                 create     ser   deser   +shal   +deep   total   size  +dfl
+pre.                                 create     ser   deser   +shal   +deep   total   size  +dfl
 java-built-in                        63    5523   27765   28084   28162   33686    889   514
 hessian                              64    3776    6459    6505    6690   10466    501   313
 kryo                                 63     809     962     937    1001    1810    214   133
@@ -36,7 +36,7 @@ Checking correctness...
 [done]
 Pre-warmup... kryo-opt wobly wobly-compact protobuf protobuf/activemq+alt protostuff protobuf/protostuff thrift thrift-compact avro json/json-lib-databind json/jsonij-jpath json/jsonpath/json.simple
 [done]
-                                 create     ser   deser   +shal   +deep   total   size  +dfl
+pre.                                 create     ser   deser   +shal   +deep   total   size  +dfl
 kryo-opt                             65     687     857     902     935    1622    207   126
 wobly                                40     890     532     534     578    1467    251   151
 wobly-compact                        41     867     613     574     604    1472    225   139
@@ -64,7 +64,7 @@ Checking correctness...
 [done]
 Pre-warmup... java-manual kryo-manual protostuff-manual json/jackson/manual json/jackson/tree json/jackson/tree-strings json/protostuff-manual json/google-gson/manual json/google-gson/manual/tree json/json.simple/manual json/json.simple/manual/tree json/json-smart/manual/tree json/org.json/manual/tree json/jsonij-manual/tree json/argo-manual/tree smile/jackson/manual smile/protostuff-manual bson/mongodb xml/woodstox-manual xml/aalto-manual xml/fastinfo-manual xml/xstream+c-woodstox xml/xstream+c-aalto xml/xstream+c-fastinfo xml/javolution
 [done]
-                                 create     ser   deser   +shal   +deep   total   size  +dfl
+pre.                                 create     ser   deser   +shal   +deep   total   size  +dfl
 java-manual                          63     792     673     705     743    1535    255   147
 kryo-manual                          64     395     585     605     644    1039    207   127
 protostuff-manual                    63     443     693     724     755    1198    239   150
