@@ -7,7 +7,7 @@ Checking correctness...
 Pre-warmup... java-built-in hessian kryo protostuff-runtime msgpack json/jackson/databind json/jackson/db-afterburner json/protostuff-runtime json/google-gson/databind json/svenson-databind json/flexjson/databind json/fastjson/databind smile/jackson/databind smile/jackson/db-afterburner smile/protostuff-runtime bson/jackson/databind xml/xstream+c xml/jackson/databind-aalto
 [done]
 
-pre.                            create     ser   deser   total   size  +dfl
+pre.                                 create     ser   deser   total   size  +dfl
 java-built-in                        62    5608   29649   35257    889   514
 hessian                              65    3812    6708   10519    501   313
 kryo                                 65     588     814    1403    214   134
