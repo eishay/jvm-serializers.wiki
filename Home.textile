@@ -3,7 +3,7 @@ For discussions please use <a href="http://groups.google.com/group/java-serializ
 java version "1.7.0_51"
 Java(TM) SE Runtime Environment (build 1.7.0_51-b13)
 Java HotSpot(TM) 64-Bit Server VM (build 24.51-b03, mixed mode)
-<b>SIMPLE/GENERIC: Serializes any POJO tree without special knowledge about the class.</b>
+<b>SIMPLE/GENERIC: <br> Serializes any POJO tree without special knowledge about the class.</b>
 Checking correctness...
 [done]
 Pre-warmup... java-built-in hessian kryo fast-serialization jboss-serialization jboss-marshalling-river protostuff msgpack-databind json/jackson/databind json/jackson/db-afterburner json/protostuff-runtime json/google-gson/databind json/svenson-databind json/flexjson/databind json/fastjson/databind smile/jackson/databind smile/jackson/db-afterburner bson/jackson/databind xml/xstream+c xml/jackson/databind-aalto
