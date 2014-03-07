@@ -219,7 +219,7 @@ java-manual:
 
 fast-serialization:
  * the serializer test case does similar optimization to others (class registration, unshared mode)
- * fst-serialization is JDK-serialization compatible in that it support readObject/writeObject/readReplace/putField methods. This requires some additionaly cycles but ease drop-in replacement of JDK serialization.
+ * fst-serialization is JDK-serialization compatible in that it supports readObject/writeObject/readReplace/putField methods. This requires a few additional cpu cycles but eases drop-in replacement of JDK serialization.
 
 kryo:
  * We register each class with Kryo, an optional step that improves performance. "Kryo.java, lines 95-100":http://github.com/eishay/jvm-serializers/blob/377276e9a6132b08723133a954f34cbca84b23a8/tpc/src/serializers/Kryo.java#L95-100
