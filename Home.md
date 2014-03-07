@@ -5,6 +5,9 @@ For discussions please use <a href="http://groups.google.com/group/java-serializ
 This test focusses on en/decoding of a cyclefree data structure. Some serializers support cycle detection/object sharing, some offer both modes, some include full metadata, some don't, some are cross platform, some are language specific, some are text based, some are binary. (See [ToolBehaviour](ToolBehaviour) )
 Other test data will yield in different results. However the results give a raw estimation of library performance.
 
+
+***
+
 java version "1.7.0_51"
 Java(TM) SE Runtime Environment (build 1.7.0_51-b13)
 Java HotSpot(TM) 64-Bit Server VM (build 24.51-b03, mixed mode)
