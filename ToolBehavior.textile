@@ -11,6 +11,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <th>Data Structure</th>
    <th>Serialization</th>
    <th>Formats</th>
+   <th>Cycle/Shared Object detection</th>
 </tr>
 <tr>
    <td>java-built-in</td>
@@ -18,6 +19,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td></td>
    <td></td>
    <td>binary</td>
+   <td>yes</td>
 </tr>
 <tr>
    <td>java-manual</td>
@@ -25,6 +27,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td></td>
    <td>manual</td>
    <td>binary</td>
+   <td></td>
 </tr>
 <tr>
    <td>scala/java-built-in</td>
@@ -32,6 +35,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td></td>
    <td></td>
    <td>binary</td>
+   <td>yes</td>
 </tr>
 <tr>
    <td>scala/sbinary</td>
@@ -39,6 +43,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td></td>
    <td>manual</td>
    <td>binary</td>
+   <td></td>
 </tr>
 <tr>
    <td>kryo</td>
@@ -46,6 +51,15 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td>optional annotate</td>
    <td></td>
    <td>binary</td>
+   <td>yes</td>
+</tr>
+<tr>
+   <td>fast-cast</td>
+   <td></td>
+   <td>optional annotate</td>
+   <td></td>
+   <td>binary</td>
+   <td>yes</td>
 </tr>
 <tr>
    <td>kryo-manual</td>
@@ -53,6 +67,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td></td>
    <td>manual</td>
    <td>binary</td>
+   <td></td>
 </tr>
 <tr>
    <td>wobly/wobly-compact</td>
@@ -60,6 +75,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td>annotate</td>
    <td></td>
    <td>binary</td>
+   <td></td>
 </tr>
 <tr>
    <td>protobuf</td>
@@ -67,6 +83,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td>schema+gen</td>
    <td></td>
    <td>binary, json</td>
+   <td></td>
 </tr>
 <tr>
    <td>thrift</td>
@@ -74,6 +91,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td>schema+gen</td>
    <td></td>
    <td>binary, json-like</td>
+   <td></td>
 </tr>
 <tr>
    <td>protobuf/activemq-alt</td>
@@ -81,6 +99,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td>schema+gen</td>
    <td></td>
    <td>binary, json</td>
+   <td></td>
 </tr>
 <tr>
    <td>protostuff</td>
@@ -88,6 +107,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td>schema+gen</td>
    <td></td>
    <td>protostuff, protobuf, json, smile</td>
+   <td></td>
 </tr>
 <tr>
    <td>protostuff-manual</td>
@@ -95,6 +115,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td></td>
    <td>manual</td>
    <td>protostuff, protobuf, json, smile</td>
+   <td></td>
 </tr>
 <tr>
    <td>protostuff-runtime</td>
@@ -102,6 +123,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td></td>
    <td></td>
    <td>protostuff, protobuf, json, smile</td>
+   <td></td>
 </tr>
 <tr>
    <td>avro</td>
@@ -109,6 +131,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td>schema+gen</td>
    <td></td>
    <td>binary, json</td>
+   <td></td>
 </tr>
 <tr>
    <td>jackson</td>
@@ -116,6 +139,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td></td>
    <td>manual++</td>
    <td>json, smile</td>
+   <td>?</td>
 </tr>
 <tr>
    <td>jackson-databind</td>
@@ -123,6 +147,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td>optional annotate</td>
    <td></td>
    <td>json, smile</td>
+   <td>?</td>
 </tr>
 <tr>
    <td>xml/javolution</td>
@@ -130,6 +155,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td></td>
    <td>manual</td>
    <td>xml+abbrev</td>
+   <td>?</td>
 </tr>
 <tr>
    <td>...xstream</td>
@@ -137,6 +163,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td></td>
    <td></td>
    <td>xml</td>
+   <td>?</td>
 </tr>
 <tr>
    <td>...xstream+c</td>
@@ -144,6 +171,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td></td>
    <td>manual</td>
    <td>xml+abbrev</td>
+   <td>?</td>
 </tr>
 <tr>
    <td>xml-fi/...</td>
@@ -151,6 +179,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td></td>
    <td></td>
    <td>binary xml</td>
+   <td>?</td>
 </tr>
 </table>
 
@@ -187,6 +216,10 @@ java-built-in:
 
 java-manual:
  * Hand-written serialization code: "JavaManual.java, lines 52-143":http://github.com/eishay/jvm-serializers/blob/377276e9a6132b08723133a954f34cbca84b23a8/tpc/src/serializers/JavaManual.java#L52-143
+
+fast-serialization:
+ * the serializer test case does similar optimization to others (class registration, unshared mode)
+ * fst-serialization is JDK-serialization compatible in that it support readObject/writeObject/readReplace/putField methods. This requires some additionaly cycles but ease drop-in replacement of JDK serialization.
 
 kryo:
  * We register each class with Kryo, an optional step that improves performance. "Kryo.java, lines 95-100":http://github.com/eishay/jvm-serializers/blob/377276e9a6132b08723133a954f34cbca84b23a8/tpc/src/serializers/Kryo.java#L95-100
