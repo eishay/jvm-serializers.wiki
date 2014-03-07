@@ -54,20 +54,20 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td>yes</td>
 </tr>
 <tr>
-   <td>fast-cast</td>
-   <td></td>
-   <td>optional annotate</td>
-   <td></td>
-   <td>binary</td>
-   <td>yes</td>
-</tr>
-<tr>
    <td>kryo-manual</td>
    <td></td>
    <td></td>
    <td>manual</td>
    <td>binary</td>
    <td></td>
+</tr>
+<tr>
+   <td>fast-serialization ("fst")</td>
+   <td></td>
+   <td>optional annotate</td>
+   <td></td>
+   <td>binary</td>
+   <td>yes</td>
 </tr>
 <tr>
    <td>wobly/wobly-compact</td>
