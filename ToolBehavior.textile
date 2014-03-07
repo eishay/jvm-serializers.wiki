@@ -107,7 +107,7 @@ This page describes how each tool is used in the benchmark.  This is _not_ an ex
    <td>schema+gen</td>
    <td></td>
    <td>protostuff, protobuf, json, smile</td>
-   <td></td>
+   <td>optional (not used in test)</td>
 </tr>
 <tr>
    <td>protostuff-manual</td>
