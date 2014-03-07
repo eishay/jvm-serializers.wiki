@@ -49,7 +49,7 @@ xml/jackson/databind-aalto             63    3001    5516    8517    683   286
 <img src='https://chart.googleapis.com/chart?chtt=create+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:62,62,62,62,62,62,62,62,62,62,62,62,62,63,63,63,63,63,63,82&chds=0,90.28640500000002&chxt=y&chxl=0:|protostuff|bson%2Fjackson%2Fdatabind|smile%2Fjackson%2Fdb-afterburner|xml%2Fxstream%2Bc|smile%2Fjackson%2Fdatabind|json%2Ffastjson%2Fdatabind|xml%2Fjackson%2Fdatabind-aalto|json%2Fflexjson%2Fdatabind|json%2Fjackson%2Fdb-afterburner|java-built-in|hessian|json%2Fgoogle-gson%2Fdatabind|fast-serialization|jboss-serialization|json%2Fprotostuff-runtime|kryo|json%2Fsvenson-databind|jboss-marshalling-river|json%2Fjackson%2Fdatabind|msgpack-databind&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
 
 
-<b>DEFAULT:</b> <br> Serializes any object trees, cycle detection enabled. Nothing is known in advance about the classes to serialize. Only serializers supporting full object graph restauration are included.
+<b>DEFAULT:</b> <br> Serializes Serializes arbitrary object graphs, cycle detection enabled. Nothing is known in advance about the classes to serialize. Only serializers supporting full object graph restauration are included.
 
 Checking correctness...
 [done]
