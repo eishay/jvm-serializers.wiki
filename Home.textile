@@ -1,5 +1,43 @@
 For discussions please use <a href="http://groups.google.com/group/java-serialization-benchmarking"> the java serialization benchmarking google group</a>.
 
+java version "1.7.0_51"
+Java(TM) SE Runtime Environment (build 1.7.0_51-b13)
+Java HotSpot(TM) 64-Bit Server VM (build 24.51-b03, mixed mode)
+<b>SIMPLE/GENERIC: Serializes any POJO tree without special knowledge about the class.</b>
+Checking correctness...
+[done]
+Pre-warmup... java-built-in hessian kryo fast-serialization jboss-serialization jboss-marshalling-river protostuff msgpack-databind json/jackson/databind json/jackson/db-afterburner json/protostuff-runtime json/google-gson/databind json/svenson-databind json/flexjson/databind json/fastjson/databind smile/jackson/databind smile/jackson/db-afterburner bson/jackson/databind xml/xstream+c xml/jackson/databind-aalto
+[done]
+
+pre.                              create     ser   deser   total   size  +dfl
+java-built-in                          63    5835   29972   35807    889   514
+hessian                                63    3680    6033    9713    501   313
+kryo                                   63     654     837    1492    212   132
+fast-serialization                     63     699     850    1549    252   166
+jboss-serialization                    63    6554    6312   12866    932   582
+jboss-marshalling-river                63    4624   24843   29467    694   400
+protostuff                             82     488     732    1220    239   150
+msgpack-databind                       63     853    1371    2224    233   146
+json/jackson/databind                  63    1961    2596    4556    485   261
+json/jackson/db-afterburner            63    1537    1984    3521    485   261
+json/protostuff-runtime                63    1556    2182    3738    469   243
+json/google-gson/databind              63    5644    4764   10408    486   259
+json/svenson-databind                  63    5296   10072   15368    495   271
+json/flexjson/databind                 63   19487   25865   45353    503   273
+json/fastjson/databind                 64    1300    1162    2462    486   262
+smile/jackson/databind                 64    1723    1882    3606    338   241
+smile/jackson/db-afterburner           64    1411    1501    2912    352   252
+bson/jackson/databind                  64    5202    7026   12228    506   286
+xml/xstream+c                          64    6337   12627   18964    487   244
+xml/jackson/databind-aalto             63    3176    5790    8967    683   286
+
+<img src='https://chart.googleapis.com/chart?chtt=total+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:1219,1491,1548,2224,2461,2912,3520,3605,3737,4556,8966,9713,10407,12227,12866,15367,18964,29466,35807,45352&chds=0,49888.00520000001&chxt=y&chxl=0:|json%2Fflexjson%2Fdatabind|java-built-in|jboss-marshalling-river|xml%2Fxstream%2Bc|json%2Fsvenson-databind|jboss-serialization|bson%2Fjackson%2Fdatabind|json%2Fgoogle-gson%2Fdatabind|hessian|xml%2Fjackson%2Fdatabind-aalto|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|smile%2Fjackson%2Fdatabind|json%2Fjackson%2Fdb-afterburner|smile%2Fjackson%2Fdb-afterburner|json%2Ffastjson%2Fdatabind|msgpack-databind|fast-serialization|kryo|protostuff&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=ser+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:488,654,699,853,1300,1410,1537,1556,1723,1960,3176,3680,4623,5201,5295,5643,5835,6337,6553,19487&chds=0,21436.206000000002&chxt=y&chxl=0:|json%2Fflexjson%2Fdatabind|jboss-serialization|xml%2Fxstream%2Bc|java-built-in|json%2Fgoogle-gson%2Fdatabind|json%2Fsvenson-databind|bson%2Fjackson%2Fdatabind|jboss-marshalling-river|hessian|xml%2Fjackson%2Fdatabind-aalto|json%2Fjackson%2Fdatabind|smile%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|smile%2Fjackson%2Fdb-afterburner|json%2Ffastjson%2Fdatabind|msgpack-databind|fast-serialization|kryo|protostuff&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=deser+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:731,837,849,1161,1370,1501,1882,1983,2181,2595,4763,5790,6032,6312,7026,10072,12627,24843,25865,29972&chds=0,32969.32705&chxt=y&chxl=0:|java-built-in|json%2Fflexjson%2Fdatabind|jboss-marshalling-river|xml%2Fxstream%2Bc|json%2Fsvenson-databind|bson%2Fjackson%2Fdatabind|jboss-serialization|hessian|xml%2Fjackson%2Fdatabind-aalto|json%2Fgoogle-gson%2Fdatabind|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|smile%2Fjackson%2Fdatabind|smile%2Fjackson%2Fdb-afterburner|msgpack-databind|json%2Ffastjson%2Fdatabind|fast-serialization|kryo|protostuff&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=size+%28bytes%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:212,233,239,252,338,352,469,485,485,486,486,487,495,501,503,506,683,694,889,932&chds=0,1025.2&chxt=y&chxl=0:|jboss-serialization|java-built-in|jboss-marshalling-river|xml%2Fjackson%2Fdatabind-aalto|bson%2Fjackson%2Fdatabind|json%2Fflexjson%2Fdatabind|hessian|json%2Fsvenson-databind|xml%2Fxstream%2Bc|json%2Ffastjson%2Fdatabind|json%2Fgoogle-gson%2Fdatabind|json%2Fjackson%2Fdb-afterburner|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|smile%2Fjackson%2Fdb-afterburner|smile%2Fjackson%2Fdatabind|fast-serialization|protostuff|msgpack-databind|kryo&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=size%2Bdfl+%28bytes%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:132,146,150,166,241,243,244,252,259,261,261,262,271,273,286,286,313,400,514,582&chds=0,640.2&chxt=y&chxl=0:|jboss-serialization|java-built-in|jboss-marshalling-river|hessian|bson%2Fjackson%2Fdatabind|xml%2Fjackson%2Fdatabind-aalto|json%2Fflexjson%2Fdatabind|json%2Fsvenson-databind|json%2Ffastjson%2Fdatabind|json%2Fjackson%2Fdb-afterburner|json%2Fjackson%2Fdatabind|json%2Fgoogle-gson%2Fdatabind|smile%2Fjackson%2Fdb-afterburner|xml%2Fxstream%2Bc|json%2Fprotostuff-runtime|smile%2Fjackson%2Fdatabind|fast-serialization|protostuff|msgpack-databind|kryo&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=create+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:62,62,62,62,63,63,63,63,63,63,63,63,63,63,63,63,64,64,64,81&chds=0,89.8806205&chxt=y&chxl=0:|protostuff|xml%2Fxstream%2Bc|bson%2Fjackson%2Fdatabind|json%2Ffastjson%2Fdatabind|smile%2Fjackson%2Fdatabind|smile%2Fjackson%2Fdb-afterburner|jboss-marshalling-river|json%2Fgoogle-gson%2Fdatabind|json%2Fsvenson-databind|json%2Fjackson%2Fdatabind|fast-serialization|jboss-serialization|java-built-in|kryo|hessian|json%2Fflexjson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|msgpack-databind|xml%2Fjackson%2Fdatabind-aalto&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
+
 <b>DEFAULT: Serializes any object trees, cycle detection enabled. Nothing is known about the classes to serialize. Only serializers supporting full object graph restauration are included.</b>
 Checking correctness...
 [done]
@@ -7,15 +45,18 @@ Pre-warmup... java-built-in-serializer hessian kryo-serializer fast-serializatio
 [done]
 
 pre.                              create     ser   deser   total   size  +dfl
-java-built-in-serializer               63    5629   29766   35395    889   514
-hessian                                63    3616    6177    9793    501   313
-kryo-serializer                        63    2006    1507    3513    311   198
-fast-serialization-shared              63    1871    1672    3543    341   212
-jboss-serialization                    63    6323    6259   12582    932   582
+java-built-in-serializer               63    5810   29737   35547    889   514
+hessian                                63    3662    6042    9703    501   313
+kryo-serializer                        63    1699    1483    3182    311   198
+fast-serialization-shared              63    1664    1620    3284    341   212
+jboss-serialization                    63    6258    6255   12512    932   582
 
-<img src='https://chart.googleapis.com/chart?chtt=total+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x130&chd=t:3512,3543,9793,12581,35394&chds=0,38934.21015&chxt=y&chxl=0:|java-built-in-serializer|jboss-serialization|hessian|fast-serialization-shared|kryo-serializer&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=ser+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x130&chd=t:1871,2005,3616,5629,6322&chds=0,6954.806100000001&chxt=y&chxl=0:|jboss-serialization|java-built-in-serializer|hessian|kryo-serializer|fast-serialization-shared&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=deser+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x130&chd=t:1507,1672,6176,6259,29765&chds=0,32742.216100000005&chxt=y&chxl=0:|java-built-in-serializer|jboss-serialization|hessian|fast-serialization-shared|kryo-serializer&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=total+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x130&chd=t:3181,3284,9703,12512,35546&chds=0,39101.656&chxt=y&chxl=0:|java-built-in-serializer|jboss-serialization|hessian|fast-serialization-shared|kryo-serializer&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=ser+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x130&chd=t:1663,1698,3661,5809,6257&chds=0,6883.272000000001&chxt=y&chxl=0:|jboss-serialization|java-built-in-serializer|hessian|kryo-serializer|fast-serialization-shared&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=deser+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x130&chd=t:1483,1620,6041,6254,29737&chds=0,32711.100400000003&chxt=y&chxl=0:|java-built-in-serializer|jboss-serialization|hessian|fast-serialization-shared|kryo-serializer&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
 <img src='https://chart.googleapis.com/chart?chtt=size+%28bytes%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x130&chd=t:311,341,501,889,932&chds=0,1025.2&chxt=y&chxl=0:|jboss-serialization|java-built-in-serializer|hessian|fast-serialization-shared|kryo-serializer&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
 <img src='https://chart.googleapis.com/chart?chtt=size%2Bdfl+%28bytes%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x130&chd=t:198,212,313,514,582&chds=0,640.2&chxt=y&chxl=0:|jboss-serialization|java-built-in-serializer|hessian|fast-serialization-shared|kryo-serializer&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=create+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x130&chd=t:62,62,62,62,62&chds=0,68.850364&chxt=y&chxl=0:|java-built-in-serializer|fast-serialization-shared|kryo-serializer|hessian|jboss-serialization&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
+<img src='https://chart.googleapis.com/chart?chtt=create+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x130&chd=t:62,62,62,62,63&chds=0,69.329931&chxt=y&chxl=0:|java-built-in-serializer|jboss-serialization|fast-serialization-shared|hessian|kryo-serializer&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
+
+<b>SIMPLE/SPECIFC: Serializes only specific classes using code generation or other special knowledge about the class.</b>
+<b>MANUAL: Serializes only specific classes using hand written serialization code.</b>
