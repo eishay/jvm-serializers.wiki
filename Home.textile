@@ -3,7 +3,7 @@ For discussions please use <a href="http://groups.google.com/group/java-serializ
 <b>Disclamer</b>
 
 This test focusses on en/decoding of a cyclefree data structure. Some serializers support cycle detection/object sharing, some offer both modes, some include full metadata, some don't, some are cross platform, some are language specific, some are text based, some are binary. (See "ToolBehavior":wiki/ToolBehavior)
-Other test data will yield in different results. However the results give a raw estimation of library performance.
+Other test data will yield different results. However the results give a raw estimation of library performance.
 
 
 ***
