@@ -1,136 +1,236 @@
-For discussions please use <a href="http://groups.google.com/group/java-serialization-benchmarking"> the java serialization benchmarking google group</a>.
+<h3>No manual optimization, total Ser Time+Deser Timee (ns)</h3>
+<br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x370&chd=t:616,523,560,604,791,1039,967,726,1066,752,743,857,1015,968,1406,1121,1004,955|721,819,826,839,848,600,739,986,652,1007,1029,984,1260,1321,884,1312,1487,1607&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,2562&chxr=1,0,2562&chxt=y,x&chxl=0:|msgpack-databind|msgpack-manual|fst-flat|protobuf|kryo-serializer-flat|smile%2Fjackson%2Fmanual|protobuf%2Fprotostuff-runtime|kryo-opt|kryo-flat-pre|wobly-compact|protostuff-runtime|java-manual|wobly|fst-flat-pre|protobuf%2Fprotostuff|protostuff|protostuff-manual|kryo-manual'/>
 
-<b>Disclamer</b>
-
-This test focusses on en/decoding of a cyclefree data structure. Some serializers support cycle detection/object sharing, some offer both modes, some include full metadata, some don't, some are cross platform, some are language specific, some are text based, some are binary. (See "ToolBehavior":wiki/ToolBehavior)
-Other test data will yield different results. However the results give a raw estimation of library performance.
-
-
-***
-
-java version "1.7.0_51"
-Java(TM) SE Runtime Environment (build 1.7.0_51-b13)
-Java HotSpot(TM) 64-Bit Server VM (build 24.51-b03, mixed mode)
-
-<b>SIMPLE/GENERIC:</b> <br> Serializes any POJO tree without class specific optimization. Serialized classes are known in advance. No cycle detection/shared object detection is done.
-
-Checking correctness...
-[done]
-Pre-warmup... java-built-in hessian kryo fast-serialization jboss-serialization jboss-marshalling-river protostuff msgpack-databind json/jackson/databind json/jackson/db-afterburner json/protostuff-runtime json/google-gson/databind json/svenson-databind json/flexjson/databind json/fastjson/databind smile/jackson/databind smile/jackson/db-afterburner bson/jackson/databind xml/xstream+c xml/jackson/databind-aalto
-[done]
-
-pre.                              create     ser   deser   total   size  +dfl
-java-built-in                          63    5838   30208   36046    889   514
-hessian                                63    3881    6176   10057    501   313
-kryo                                   63     655     838    1493    212   132
-fast-serialization                     63     704     864    1568    252   166
-jboss-serialization                    63    6466    6643   13110    932   582
-jboss-marshalling-river                63    4656   23892   28548    694   400
-protostuff                             82     495     732    1227    239   150
-msgpack-databind                       62     830    1370    2200    233   146
-json/jackson/databind                  62    1895    2600    4496    485   261
-json/jackson/db-afterburner            63    1513    1988    3501    485   261
-json/protostuff-runtime                63    1532    2138    3670    469   243
-json/google-gson/databind              63    5633    4844   10477    486   259
-json/svenson-databind                  63    5270   10358   15628    495   272
-json/flexjson/databind                 63   19445   25394   44838    503   273
-json/fastjson/databind                 63    1316    1149    2465    486   262
-smile/jackson/databind                 63    1768    1891    3659    338   241
-smile/jackson/db-afterburner           64    1448    1492    2940    352   252
-bson/jackson/databind                  64    5376    6812   12188    506   286
-xml/xstream+c                          64    6476   13505   19981    487   244
-xml/jackson/databind-aalto             63    3001    5516    8517    683   286
-
-<img src='https://chart.googleapis.com/chart?chtt=total+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:1226,1492,1568,2200,2465,2939,3501,3659,3670,4495,8516,10057,10477,12187,13109,15628,19980,28548,36046,44838&chds=0,49322.15035&chxt=y&chxl=0:|json%2Fflexjson%2Fdatabind|java-built-in|jboss-marshalling-river|xml%2Fxstream%2Bc|json%2Fsvenson-databind|jboss-serialization|bson%2Fjackson%2Fdatabind|json%2Fgoogle-gson%2Fdatabind|hessian|xml%2Fjackson%2Fdatabind-aalto|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|smile%2Fjackson%2Fdatabind|json%2Fjackson%2Fdb-afterburner|smile%2Fjackson%2Fdb-afterburner|json%2Ffastjson%2Fdatabind|msgpack-databind|fast-serialization|kryo|protostuff&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=ser+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:494,655,704,830,1316,1447,1513,1532,1767,1895,3001,3881,4656,5270,5375,5633,5838,6466,6475,19444&chds=0,21389.0512&chxt=y&chxl=0:|json%2Fflexjson%2Fdatabind|xml%2Fxstream%2Bc|jboss-serialization|java-built-in|json%2Fgoogle-gson%2Fdatabind|bson%2Fjackson%2Fdatabind|json%2Fsvenson-databind|jboss-marshalling-river|hessian|xml%2Fjackson%2Fdatabind-aalto|json%2Fjackson%2Fdatabind|smile%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|smile%2Fjackson%2Fdb-afterburner|json%2Ffastjson%2Fdatabind|msgpack-databind|fast-serialization|kryo|protostuff&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=deser+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:732,837,863,1149,1370,1491,1891,1987,2138,2600,4843,5515,6176,6643,6811,10357,13505,23891,25393,30207&chds=0,33228.35615&chxt=y&chxl=0:|java-built-in|json%2Fflexjson%2Fdatabind|jboss-marshalling-river|xml%2Fxstream%2Bc|json%2Fsvenson-databind|bson%2Fjackson%2Fdatabind|jboss-serialization|hessian|xml%2Fjackson%2Fdatabind-aalto|json%2Fgoogle-gson%2Fdatabind|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|smile%2Fjackson%2Fdatabind|smile%2Fjackson%2Fdb-afterburner|msgpack-databind|json%2Ffastjson%2Fdatabind|fast-serialization|kryo|protostuff&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=size+%28bytes%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:212,233,239,252,338,352,469,485,485,486,486,487,495,501,503,506,683,694,889,932&chds=0,1025.2&chxt=y&chxl=0:|jboss-serialization|java-built-in|jboss-marshalling-river|xml%2Fjackson%2Fdatabind-aalto|bson%2Fjackson%2Fdatabind|json%2Fflexjson%2Fdatabind|hessian|json%2Fsvenson-databind|xml%2Fxstream%2Bc|json%2Ffastjson%2Fdatabind|json%2Fgoogle-gson%2Fdatabind|json%2Fjackson%2Fdb-afterburner|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|smile%2Fjackson%2Fdb-afterburner|smile%2Fjackson%2Fdatabind|fast-serialization|protostuff|msgpack-databind|kryo&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=size%2Bdfl+%28bytes%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:132,146,150,166,241,243,244,252,259,261,261,262,272,273,286,286,313,400,514,582&chds=0,640.2&chxt=y&chxl=0:|jboss-serialization|java-built-in|jboss-marshalling-river|hessian|bson%2Fjackson%2Fdatabind|xml%2Fjackson%2Fdatabind-aalto|json%2Fflexjson%2Fdatabind|json%2Fsvenson-databind|json%2Ffastjson%2Fdatabind|json%2Fjackson%2Fdb-afterburner|json%2Fjackson%2Fdatabind|json%2Fgoogle-gson%2Fdatabind|smile%2Fjackson%2Fdb-afterburner|xml%2Fxstream%2Bc|json%2Fprotostuff-runtime|smile%2Fjackson%2Fdatabind|fast-serialization|protostuff|msgpack-databind|kryo&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=create+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:62,62,62,62,62,62,62,62,62,62,62,62,62,63,63,63,63,63,63,82&chds=0,90.28640500000002&chxt=y&chxl=0:|protostuff|bson%2Fjackson%2Fdatabind|smile%2Fjackson%2Fdb-afterburner|xml%2Fxstream%2Bc|smile%2Fjackson%2Fdatabind|json%2Ffastjson%2Fdatabind|xml%2Fjackson%2Fdatabind-aalto|json%2Fflexjson%2Fdatabind|json%2Fjackson%2Fdb-afterburner|java-built-in|hessian|json%2Fgoogle-gson%2Fdatabind|fast-serialization|jboss-serialization|json%2Fprotostuff-runtime|kryo|json%2Fsvenson-databind|jboss-marshalling-river|json%2Fjackson%2Fdatabind|msgpack-databind&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-
-
-<b>DEFAULT:</b> <br> Serializes arbitrary object graphs, cycle detection enabled. Nothing is known in advance about the classes to serialize. Only serializers supporting full object graph serialization are included.
-
-Checking correctness...
-[done]
-Pre-warmup... java-built-in-serializer hessian kryo-serializer fast-serialization-shared jboss-serialization
-[done]
-
-pre.                              create     ser   deser   total   size  +dfl
-java-built-in-serializer               64    5723   29259   34982    889   514
-hessian                                64    3611    6169    9780    501   313
-kryo-serializer                        64    1711    1499    3210    311   198
-fast-serialization-shared              64    1621    1592    3212    341   212
-jboss-serialization                    64    6442    6339   12781    932   582
-
-<img src='https://chart.googleapis.com/chart?chtt=total+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x130&chd=t:3210,3212,9780,12780,34982&chds=0,38480.46785&chxt=y&chxl=0:|java-built-in-serializer|jboss-serialization|hessian|fast-serialization-shared|kryo-serializer&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=ser+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x130&chd=t:1620,1711,3611,5722,6441&chds=0,7085.683550000001&chxt=y&chxl=0:|jboss-serialization|java-built-in-serializer|hessian|kryo-serializer|fast-serialization-shared&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=deser+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x130&chd=t:1499,1591,6169,6339,29259&chds=0,32185.183250000002&chxt=y&chxl=0:|java-built-in-serializer|jboss-serialization|hessian|fast-serialization-shared|kryo-serializer&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=size+%28bytes%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x130&chd=t:311,341,501,889,932&chds=0,1025.2&chxt=y&chxl=0:|jboss-serialization|java-built-in-serializer|hessian|fast-serialization-shared|kryo-serializer&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=size%2Bdfl+%28bytes%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x130&chd=t:198,212,313,514,582&chds=0,640.2&chxt=y&chxl=0:|jboss-serialization|java-built-in-serializer|hessian|fast-serialization-shared|kryo-serializer&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=create+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x130&chd=t:63,64,64,64,64&chds=0,70.5360535&chxt=y&chxl=0:|fast-serialization-shared|kryo-serializer|java-built-in-serializer|hessian|jboss-serialization&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-
-
-<b>SIMPLE/SPECIFC:</b> Serializes only specific classes using code generation or other special knowledge about the class.
-
-Checking correctness...
-[done]
-Pre-warmup... kryo-opt wobly wobly-compact protobuf protostuff protobuf/protostuff thrift thrift-compact avro json/json-lib-databind json/jsonij-jpath
-[done]
-
-pre.                              create     ser   deser   total   size  +dfl
-kryo-opt                               64     658     864    1522    209   129
-wobly                                  43     886     536    1422    251   151
-wobly-compact                          43     903     569    1471    225   139
-protobuf                              130    1225     701    1926    239   149
-protostuff                             82     488     678    1166    239   150
-protobuf/protostuff                    83     598     692    1290    239   149
-thrift                                126    1796     795    2591    349   197
-thrift-compact                        126    1555     963    2518    240   148
-avro                                   89    1616    1415    3031    221   133
-json/json-lib-databind                 63   26330  103150  129479    485   263
-json/jsonij-jpath                      63   38015   12325   50339    478   259
-
-<img src='https://chart.googleapis.com/chart?chtt=total+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x250&chd=t:1166,1290,1421,1471,1522,1925,2518,2590,3031,50339,129479&chds=0,142427.0826&chxt=y&chxl=0:|json%2Fjson-lib-databind|json%2Fjsonij-jpath|avro|thrift|thrift-compact|protobuf|kryo-opt|wobly-compact|wobly|protobuf%2Fprotostuff|protostuff&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=ser+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x250&chd=t:488,598,657,885,902,1224,1555,1616,1796,26329,38014&chds=0,41816.247&chxt=y&chxl=0:|json%2Fjsonij-jpath|json%2Fjson-lib-databind|thrift|avro|thrift-compact|protobuf|wobly-compact|wobly|kryo-opt|protobuf%2Fprotostuff|protostuff&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=deser+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x250&chd=t:536,568,678,692,701,794,864,963,1415,12324,103149&chds=0,113464.60345000001&chxt=y&chxl=0:|json%2Fjson-lib-databind|json%2Fjsonij-jpath|avro|thrift-compact|kryo-opt|thrift|protobuf|protobuf%2Fprotostuff|protostuff|wobly-compact|wobly&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=size+%28bytes%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x250&chd=t:209,221,225,239,239,239,240,251,349,478,485&chds=0,533.5&chxt=y&chxl=0:|json%2Fjson-lib-databind|json%2Fjsonij-jpath|thrift|wobly|thrift-compact|protobuf|protobuf%2Fprotostuff|protostuff|wobly-compact|avro|kryo-opt&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=size%2Bdfl+%28bytes%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x250&chd=t:129,133,139,148,149,149,150,151,197,259,263&chds=0,289.3&chxt=y&chxl=0:|json%2Fjson-lib-databind|json%2Fjsonij-jpath|thrift|wobly|protostuff|protobuf|protobuf%2Fprotostuff|thrift-compact|wobly-compact|avro|kryo-opt&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=create+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x250&chd=t:43,43,63,63,63,81,83,89,126,126,129&chds=0,142.64553600000002&chxt=y&chxl=0:|protobuf|thrift-compact|thrift|avro|protobuf%2Fprotostuff|protostuff|kryo-opt|json%2Fjson-lib-databind|json%2Fjsonij-jpath|wobly|wobly-compact&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
+pre.                                    create     ser   deser   total   size  +dfl
+kryo-manual                            76     616     720    1337    211   131
+protostuff-manual                      75     523     818    1342    239   150
+protostuff                             96     560     825    1386    239   150
+protobuf/protostuff                    96     604     839    1443    239   149
+fst-flat-pre                           73     791     849    1639    251   165
+wobly                                  54    1039     600    1639    251   151
+java-manual                            74     967     740    1706    255   147
+protostuff-runtime                     73     726     986    1712    241   151
+wobly-compact                          53    1066     653    1718    225   139
+kryo-flat-pre                          73     752    1007    1759    212   132
+kryo-opt                               73     743    1029    1772    209   129
+protobuf/protostuff-runtime            73     857     984    1841    241   150
+smile/jackson/manual                   74    1015    1259    2275    341   244
+kryo-serializer-flat                   74     968    1321    2289    293   188
+protobuf                              150    1406     884    2290    239   149
+fst-flat                               74    1121    1312    2433    314   204
+msgpack-manual                         73    1004    1487    2491    233   146
+msgpack-databind                       74     955    1607    2562    233   146
+thrift-compact                        145    1698    1055    2752    240   148
+json/fastjson/databind                 73    1444    1315    2759    486   262
+json/jackson/manual                    74    1223    1745    2968    468   253
+thrift                                145    2010    1038    3049    349   197
+scala/sbinary                         142    1814    1263    3077    255   147
+smile/jackson/db-afterburner           73    1586    1670    3256    352   252
+jboss-marshalling-river-ct-manual      74    1883    1398    3281    289   167
+avro-generic                          430    2058    1346    3404    221   133
+avro-specific                         105    1822    1701    3523    221   133
+fst                                    73    1804    1775    3579    316   203
+kryo-serializer                        73    1946    1740    3687    311   198
+json/protostuff-manual                 74    1458    2295    3754    449   233
+smile/jackson/databind                 74    1807    2118    3925    338   241
+json/jackson/db-afterburner            74    1665    2283    3948    485   261
+json/protostuff-runtime                73    1756    2484    4240    469   243
+json/jackson/databind                  73    1897    2851    4748    485   261
+xml/aalto-manual                       73    2288    3466    5754    653   304
+jboss-marshalling-river-ct             73    3454    2579    6033    298   199
+jboss-marshalling-river-manual         73    2437    5792    8229    483   240
+json/google-gson/manual                73    4090    4343    8433    468   253
+xml/woodstox-manual                    73    3448    5680    9128    653   304
+xml/jackson/databind-aalto             74    3347    6081    9428    683   286
+json/json-smart/manual/tree            75    6210    4843   11053    495   269
+hessian                                74    4100    7046   11146    501   313
+json/google-gson/databind              74    6306    5504   11811    486   259
+json/google-gson/manual/tree           74    5977    6311   12289    485   259
+bson/mongodb                           73    3871    8573   12444    495   278
+bson/jackson/databind                  74    6182    7467   13650    506   286
+jboss-serialization                    74    7249    7232   14481    932   582
+xml/javolution                         73    6023    9868   15891    504   263
+xml/xstream+c-aalto                    73    4912   11439   16351    525   273
+json/json.simple/manual                73    7184    9717   16902    495   269
+json/org.json/manual/tree              73    7974    9779   17753    485   259
+json/svenson-databind                  73    5772   12192   17964    495   265
+xml/xstream+c-fastinfo                 74    9181    9702   18883    345   264
+json/javax-stream/glassfish            74    7415   12370   19784    468   253
+xml/xstream+c-woodstox                 74    6002   13823   19825    525   273
+xml/xstream+c                          74    7077   15043   22121    487   244
+json/javax-tree/glassfish            1433   10395   14218   24613    485   263
+xml/exi-manual                         74   18344   16617   34962    337   327
+jboss-marshalling-river                74    5454   29817   35271    694   400
+java-built-in-serializer               73    6262   33366   39628    889   514
+java-built-in                          73    6292   34119   40411    889   514
+jboss-marshalling-serial               74   13083   37621   50705    856   498
+json/flexjson/databind                 74   21772   30244   52017    503   273
+yaml/jackson                           74   22747   35101   57848    505   260
+json/jsonij-jpath                      73   43751   14776   58527    478   257
+scala/java-built-in                   142    9833   53185   63017   1312   700
+json/protobuf                         151    9883   61416   71299    488   253
+json/argo-manual/tree                  72   71479   16924   88403    485   263
+json/json-lib-databind                 74   28873  134041  162914    485   263
 
 
-<b>MANUAL:</b> <br> Serializes only specific classes using hand written serialization code.
 
-Checking correctness...
-[done]
-Pre-warmup... java-manual kryo-manual protostuff-manual avro-generic json/jackson/manual json/protostuff-manual json/google-gson/manual json/json.simple/manual json/json-smart/manual/tree json/org.json/manual/tree json/argo-manual/tree smile/jackson/manual bson/mongodb xml/woodstox-manual xml/aalto-manual xml/xstream+c-woodstox xml/xstream+c-aalto xml/xstream+c-fastinfo xml/javolution xml/fastinfo-manual
-[done]
 
-pre.                              create     ser   deser   total   size  +dfl
-java-manual                            63     847     632    1480    255   147
-kryo-manual                            63     555     616    1171    211   131
-protostuff-manual                      63     465     711    1176    239   150
-avro-generic                          379    1822    1125    2947    221   133
-json/jackson/manual                    63    1097    1539    2636    468   253
-json/protostuff-manual                 63    1345    1816    3161    449   233
-json/google-gson/manual                63    3696    3756    7452    468   253
-json/json.simple/manual                63    6184    8059   14243    495   269
-json/json-smart/manual/tree            63    5314    4088    9402    495   269
-json/org.json/manual/tree              63    6989    8413   15403    485   259
-json/argo-manual/tree                  63   66575   14578   81153    485   263
-smile/jackson/manual                   63     939    1092    2031    341   244
-bson/mongodb                           64    3422    7762   11184    495   278
-xml/woodstox-manual                    63    3159    4578    7737    653   304
-xml/aalto-manual                       63    2077    3093    5170    653   304
-xml/xstream+c-woodstox                 63    5638   10506   16144    525   273
-xml/xstream+c-aalto                    63    4893    8912   13805    525   273
-xml/xstream+c-fastinfo                 63    8451    7971   16422    345   264
-xml/javolution                         64    5544    8538   14082    504   263
-xml/fastinfo-manual                    64    6959    5420   12379    377   284
+<h3>Full Serializers, total Ser Time+Deser Timee (ns)</h3>
+<br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x190&chd=t:1804,1946,4100,7249,5454,6262,13083,21772,22747|1775,1741,7046,7232,29817,33366,37622,30245,35101&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,57848&chxr=1,0,57848&chxt=y,x&chxl=0:|yaml%2Fjackson|json%2Fflexjson%2Fdatabind|jboss-marshalling-serial|java-built-in-serializer|jboss-marshalling-river|jboss-serialization|hessian|kryo-serializer|fst'/>
 
-<img src='https://chart.googleapis.com/chart?chtt=total+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:1171,1176,1479,2031,2636,2946,3160,5169,7451,7737,9401,11184,12378,13805,14082,14243,15402,16144,16421,81153&chds=0,89268.41660000001&chxt=y&chxl=0:|json%2Fargo-manual%2Ftree|xml%2Fxstream%2Bc-fastinfo|xml%2Fxstream%2Bc-woodstox|json%2Forg.json%2Fmanual%2Ftree|json%2Fjson.simple%2Fmanual|xml%2Fjavolution|xml%2Fxstream%2Bc-aalto|xml%2Ffastinfo-manual|bson%2Fmongodb|json%2Fjson-smart%2Fmanual%2Ftree|xml%2Fwoodstox-manual|json%2Fgoogle-gson%2Fmanual|xml%2Faalto-manual|json%2Fprotostuff-manual|avro-generic|json%2Fjackson%2Fmanual|smile%2Fjackson%2Fmanual|java-manual|protostuff-manual|kryo-manual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=ser+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:465,554,847,939,1096,1344,1821,2076,3159,3422,3695,4893,5313,5544,5638,6183,6958,6989,8450,66574&chds=0,73232.20245000001&chxt=y&chxl=0:|json%2Fargo-manual%2Ftree|xml%2Fxstream%2Bc-fastinfo|json%2Forg.json%2Fmanual%2Ftree|xml%2Ffastinfo-manual|json%2Fjson.simple%2Fmanual|xml%2Fxstream%2Bc-woodstox|xml%2Fjavolution|json%2Fjson-smart%2Fmanual%2Ftree|xml%2Fxstream%2Bc-aalto|json%2Fgoogle-gson%2Fmanual|bson%2Fmongodb|xml%2Fwoodstox-manual|xml%2Faalto-manual|avro-generic|json%2Fprotostuff-manual|json%2Fjackson%2Fmanual|smile%2Fjackson%2Fmanual|java-manual|kryo-manual|protostuff-manual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=deser+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:616,632,710,1091,1125,1539,1815,3093,3755,4087,4578,5420,7761,7971,8059,8413,8537,8911,10506,14578&chds=0,16036.214150000002&chxt=y&chxl=0:|json%2Fargo-manual%2Ftree|xml%2Fxstream%2Bc-woodstox|xml%2Fxstream%2Bc-aalto|xml%2Fjavolution|json%2Forg.json%2Fmanual%2Ftree|json%2Fjson.simple%2Fmanual|xml%2Fxstream%2Bc-fastinfo|bson%2Fmongodb|xml%2Ffastinfo-manual|xml%2Fwoodstox-manual|json%2Fjson-smart%2Fmanual%2Ftree|json%2Fgoogle-gson%2Fmanual|xml%2Faalto-manual|json%2Fprotostuff-manual|json%2Fjackson%2Fmanual|avro-generic|smile%2Fjackson%2Fmanual|protostuff-manual|java-manual|kryo-manual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=size+%28bytes%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:211,221,239,255,341,345,377,449,468,468,485,485,495,495,495,504,525,525,653,653&chds=0,718.3000000000001&chxt=y&chxl=0:|xml%2Fwoodstox-manual|xml%2Faalto-manual|xml%2Fxstream%2Bc-woodstox|xml%2Fxstream%2Bc-aalto|xml%2Fjavolution|json%2Fjson.simple%2Fmanual|json%2Fjson-smart%2Fmanual%2Ftree|bson%2Fmongodb|json%2Forg.json%2Fmanual%2Ftree|json%2Fargo-manual%2Ftree|json%2Fgoogle-gson%2Fmanual|json%2Fjackson%2Fmanual|json%2Fprotostuff-manual|xml%2Ffastinfo-manual|xml%2Fxstream%2Bc-fastinfo|smile%2Fjackson%2Fmanual|java-manual|protostuff-manual|avro-generic|kryo-manual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=size%2Bdfl+%28bytes%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:131,133,147,150,233,244,253,253,259,263,263,264,269,269,273,273,278,284,304,304&chds=0,334.40000000000003&chxt=y&chxl=0:|xml%2Fwoodstox-manual|xml%2Faalto-manual|xml%2Ffastinfo-manual|bson%2Fmongodb|xml%2Fxstream%2Bc-woodstox|xml%2Fxstream%2Bc-aalto|json%2Fjson.simple%2Fmanual|json%2Fjson-smart%2Fmanual%2Ftree|xml%2Fxstream%2Bc-fastinfo|xml%2Fjavolution|json%2Fargo-manual%2Ftree|json%2Forg.json%2Fmanual%2Ftree|json%2Fgoogle-gson%2Fmanual|json%2Fjackson%2Fmanual|smile%2Fjackson%2Fmanual|json%2Fprotostuff-manual|protostuff-manual|java-manual|avro-generic|kryo-manual&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
-<img src='https://chart.googleapis.com/chart?chtt=create+%28nanos%29&chf=c||lg||0||FFFFFF||1||76A4FB||0|bg||s||EFEFEF&chs=500x430&chd=t:62,62,63,63,63,63,63,63,63,63,63,63,63,63,63,63,63,63,63,378&chds=0,416.49281300000007&chxt=y&chxl=0:|avro-generic|xml%2Fjavolution|xml%2Ffastinfo-manual|bson%2Fmongodb|xml%2Fwoodstox-manual|kryo-manual|json%2Forg.json%2Fmanual%2Ftree|xml%2Faalto-manual|xml%2Fxstream%2Bc-woodstox|json%2Fgoogle-gson%2Fmanual|json%2Fjson-smart%2Fmanual%2Ftree|java-manual|protostuff-manual|json%2Fjackson%2Fmanual|json%2Fargo-manual%2Ftree|smile%2Fjackson%2Fmanual|xml%2Fxstream%2Bc-aalto|json%2Fprotostuff-manual|json%2Fjson.simple%2Fmanual|xml%2Fxstream%2Bc-fastinfo&chm=N *f*,000000,0,-1,10&lklk&chdlp=t&chco=660000|660033|660066|660099|6600CC|6600FF|663300|663333|663366|663399|6633CC|6633FF|666600|666633|666666&cht=bhg&chbh=10,0,10&nonsense=aaa.png'/>
+pre.                                    create     ser   deser   total   size  +dfl
+fst                                    73    1804    1775    3579    316   203
+kryo-serializer                        73    1946    1740    3687    311   198
+hessian                                74    4100    7046   11146    501   313
+jboss-serialization                    74    7249    7232   14481    932   582
+jboss-marshalling-river                74    5454   29817   35271    694   400
+java-built-in-serializer               73    6262   33366   39628    889   514
+jboss-marshalling-serial               74   13083   37621   50705    856   498
+json/flexjson/databind                 74   21772   30244   52017    503   273
+yaml/jackson                           74   22747   35101   57848    505   260
+
+
+
+
+<h3>Flat Serializers, total Ser Time+Deser Timee (ns)</h3>
+<br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x370&chd=t:857,968,1121,1444,1586,1804,1946,1807,1665,1756,1897,3347,4100,6306,7249,7077,10395,18344|984,1321,1312,1315,1670,1775,1741,2118,2283,2484,2851,6081,7046,5505,7232,15044,14218,16618&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,34962&chxr=1,0,34962&chxt=y,x&chxl=0:|xml%2Fexi-manual|json%2Fjavax-tree%2Fglassfish|xml%2Fxstream%2Bc|jboss-serialization|json%2Fgoogle-gson%2Fdatabind|hessian|xml%2Fjackson%2Fdatabind-aalto|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Fjackson%2Fdb-afterburner|smile%2Fjackson%2Fdatabind|kryo-serializer|fst|smile%2Fjackson%2Fdb-afterburner|json%2Ffastjson%2Fdatabind|fst-flat|kryo-serializer-flat|protobuf%2Fprotostuff-runtime'/>
+
+pre.                                    create     ser   deser   total   size  +dfl
+protobuf/protostuff-runtime            73     857     984    1841    241   150
+kryo-serializer-flat                   74     968    1321    2289    293   188
+fst-flat                               74    1121    1312    2433    314   204
+json/fastjson/databind                 73    1444    1315    2759    486   262
+smile/jackson/db-afterburner           73    1586    1670    3256    352   252
+fst                                    73    1804    1775    3579    316   203
+kryo-serializer                        73    1946    1740    3687    311   198
+smile/jackson/databind                 74    1807    2118    3925    338   241
+json/jackson/db-afterburner            74    1665    2283    3948    485   261
+json/protostuff-runtime                73    1756    2484    4240    469   243
+json/jackson/databind                  73    1897    2851    4748    485   261
+xml/jackson/databind-aalto             74    3347    6081    9428    683   286
+hessian                                74    4100    7046   11146    501   313
+json/google-gson/databind              74    6306    5504   11811    486   259
+jboss-serialization                    74    7249    7232   14481    932   582
+xml/xstream+c                          74    7077   15043   22121    487   244
+json/javax-tree/glassfish            1433   10395   14218   24613    485   263
+xml/exi-manual                         74   18344   16617   34962    337   327
+jboss-marshalling-river                74    5454   29817   35271    694   400
+java-built-in-serializer               73    6262   33366   39628    889   514
+java-built-in                          73    6292   34119   40411    889   514
+jboss-marshalling-serial               74   13083   37621   50705    856   498
+json/flexjson/databind                 74   21772   30244   52017    503   273
+yaml/jackson                           74   22747   35101   57848    505   260
+
+
+
+
+<h3>Cross Language Binary Serializers, total Ser Time+Deser Timee (ns)</h3>
+<br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x210&chd=t:1406,1004,955,1698,2010,2058,1822,4100,3871,6182|884,1487,1607,1054,1039,1346,1701,7046,8573,7468&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,13650&chxr=1,0,13650&chxt=y,x&chxl=0:|bson%2Fjackson%2Fdatabind|bson%2Fmongodb|hessian|avro-specific|avro-generic|thrift|thrift-compact|msgpack-databind|msgpack-manual|protobuf'/>
+
+pre.                                    create     ser   deser   total   size  +dfl
+protobuf                              150    1406     884    2290    239   149
+msgpack-manual                         73    1004    1487    2491    233   146
+msgpack-databind                       74     955    1607    2562    233   146
+thrift-compact                        145    1698    1055    2752    240   148
+thrift                                145    2010    1038    3049    349   197
+avro-generic                          430    2058    1346    3404    221   133
+avro-specific                         105    1822    1701    3523    221   133
+hessian                                74    4100    7046   11146    501   313
+bson/mongodb                           73    3871    8573   12444    495   278
+bson/jackson/databind                  74    6182    7467   13650    506   286
+
+
+
+
+<h3>Class known, total Time+Ser Time in ns</h3>
+<br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x230&chd=t:560,604,791,726,752,1406,955,1698,2010,3454,6182|826,839,848,986,1007,884,1607,1054,1039,2579,7468&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,13650&chxr=1,0,13650&chxt=y,x&chxl=0:|bson%2Fjackson%2Fdatabind|jboss-marshalling-river-ct|thrift|thrift-compact|msgpack-databind|protobuf|kryo-flat-pre|protostuff-runtime|fst-flat-pre|protobuf%2Fprotostuff|protostuff'/>
+
+pre.                                    create     ser   deser   total   size  +dfl
+protostuff                             96     560     825    1386    239   150
+protobuf/protostuff                    96     604     839    1443    239   149
+fst-flat-pre                           73     791     849    1639    251   165
+protostuff-runtime                     73     726     986    1712    241   151
+kryo-flat-pre                          73     752    1007    1759    212   132
+protobuf                              150    1406     884    2290    239   149
+msgpack-databind                       74     955    1607    2562    233   146
+thrift-compact                        145    1698    1055    2752    240   148
+thrift                                145    2010    1038    3049    349   197
+jboss-marshalling-river-ct             73    3454    2579    6033    298   199
+bson/jackson/databind                  74    6182    7467   13650    506   286
+
+
+
+
+<h3>Size of serialized data/(light:compressed) (bytes)</h3>
+<br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x370&chd=t:129,131,132,133,133,139,146,146,149,149,150,150,148,150,151,165,151,147|80,80,80,88,88,86,87,87,90,90,89,89,92,91,90,86,100,108&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,255&chxr=1,0,255&chxt=y,x&chxl=0:|java-manual|wobly|fst-flat-pre|protostuff-runtime|protobuf%2Fprotostuff-runtime|thrift-compact|protostuff|protostuff-manual|protobuf|protobuf%2Fprotostuff|msgpack-manual|msgpack-databind|wobly-compact|avro-specific|avro-generic|kryo-flat-pre|kryo-manual|kryo-opt'/>
+
+pre.                                    create     ser   deser   total   size  +dfl
+kryo-opt                               73     743    1029    1772    209   129
+kryo-manual                            76     616     720    1337    211   131
+kryo-flat-pre                          73     752    1007    1759    212   132
+avro-generic                          430    2058    1346    3404    221   133
+avro-specific                         105    1822    1701    3523    221   133
+wobly-compact                          53    1066     653    1718    225   139
+msgpack-databind                       74     955    1607    2562    233   146
+msgpack-manual                         73    1004    1487    2491    233   146
+protobuf/protostuff                    96     604     839    1443    239   149
+protobuf                              150    1406     884    2290    239   149
+protostuff-manual                      75     523     818    1342    239   150
+protostuff                             96     560     825    1386    239   150
+thrift-compact                        145    1698    1055    2752    240   148
+protobuf/protostuff-runtime            73     857     984    1841    241   150
+protostuff-runtime                     73     726     986    1712    241   151
+fst-flat-pre                           73     791     849    1639    251   165
+wobly                                  54    1039     600    1639    251   151
+java-manual                            74     967     740    1706    255   147
+scala/sbinary                         142    1814    1263    3077    255   147
+jboss-marshalling-river-ct-manual      74    1883    1398    3281    289   167
+kryo-serializer-flat                   74     968    1321    2289    293   188
+jboss-marshalling-river-ct             73    3454    2579    6033    298   199
+kryo-serializer                        73    1946    1740    3687    311   198
+fst-flat                               74    1121    1312    2433    314   204
+fst                                    73    1804    1775    3579    316   203
+xml/exi-manual                         74   18344   16617   34962    337   327
+smile/jackson/databind                 74    1807    2118    3925    338   241
+smile/jackson/manual                   74    1015    1259    2275    341   244
+xml/xstream+c-fastinfo                 74    9181    9702   18883    345   264
+thrift                                145    2010    1038    3049    349   197
+smile/jackson/db-afterburner           73    1586    1670    3256    352   252
+json/protostuff-manual                 74    1458    2295    3754    449   233
+json/google-gson/manual                73    4090    4343    8433    468   253
+json/jackson/manual                    74    1223    1745    2968    468   253
+json/javax-stream/glassfish            74    7415   12370   19784    468   253
+json/protostuff-runtime                73    1756    2484    4240    469   243
+json/jsonij-jpath                      73   43751   14776   58527    478   257
+jboss-marshalling-river-manual         73    2437    5792    8229    483   240
+json/argo-manual/tree                  72   71479   16924   88403    485   263
+json/google-gson/manual/tree           74    5977    6311   12289    485   259
+json/jackson/databind                  73    1897    2851    4748    485   261
+json/jackson/db-afterburner            74    1665    2283    3948    485   261
+json/javax-tree/glassfish            1433   10395   14218   24613    485   263
+json/json-lib-databind                 74   28873  134041  162914    485   263
+json/org.json/manual/tree              73    7974    9779   17753    485   259
+json/fastjson/databind                 73    1444    1315    2759    486   262
+json/google-gson/databind              74    6306    5504   11811    486   259
+xml/xstream+c                          74    7077   15043   22121    487   244
+json/protobuf                         151    9883   61416   71299    488   253
+bson/mongodb                           73    3871    8573   12444    495   278
+json/json.simple/manual                73    7184    9717   16902    495   269
+json/json-smart/manual/tree            75    6210    4843   11053    495   269
+json/svenson-databind                  73    5772   12192   17964    495   265
+hessian                                74    4100    7046   11146    501   313
+json/flexjson/databind                 74   21772   30244   52017    503   273
+xml/javolution                         73    6023    9868   15891    504   263
+yaml/jackson                           74   22747   35101   57848    505   260
+bson/jackson/databind                  74    6182    7467   13650    506   286
+xml/xstream+c-aalto                    73    4912   11439   16351    525   273
+xml/xstream+c-woodstox                 74    6002   13823   19825    525   273
+xml/aalto-manual                       73    2288    3466    5754    653   304
+xml/woodstox-manual                    73    3448    5680    9128    653   304
+xml/jackson/databind-aalto             74    3347    6081    9428    683   286
+jboss-marshalling-river                74    5454   29817   35271    694   400
+jboss-marshalling-serial               74   13083   37621   50705    856   498
+java-built-in                          73    6292   34119   40411    889   514
+java-built-in-serializer               73    6262   33366   39628    889   514
+jboss-serialization                    74    7249    7232   14481    932   582
+scala/java-built-in                   142    9833   53185   63017   1312   700
