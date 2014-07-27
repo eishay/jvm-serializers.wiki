@@ -19,7 +19,7 @@ Checking correctness...
 Pre-warmup... java-built-in hessian kryo fast-serialization jboss-serialization jboss-marshalling-river protostuff msgpack-databind json/jackson/databind json/jackson/db-afterburner json/protostuff-runtime json/google-gson/databind json/svenson-databind json/flexjson/databind json/fastjson/databind smile/jackson/databind smile/jackson/db-afterburner bson/jackson/databind xml/xstream+c xml/jackson/databind-aalto
 [done]
 
-pre.                              create     ser   deser   total   size  +dfl
+pre.                                    create     ser   deser   total   size  +dfl
 java-built-in                          63    5838   30208   36046    889   514
 hessian                                63    3881    6176   10057    501   313
 kryo                                   63     655     838    1493    212   132
@@ -56,7 +56,7 @@ Checking correctness...
 Pre-warmup... java-built-in-serializer hessian kryo-serializer fast-serialization-shared jboss-serialization
 [done]
 
-pre.                              create     ser   deser   total   size  +dfl
+pre.                                    create     ser   deser   total   size  +dfl
 java-built-in-serializer               64    5723   29259   34982    889   514
 hessian                                64    3611    6169    9780    501   313
 kryo-serializer                        64    1711    1499    3210    311   198
@@ -78,7 +78,7 @@ Checking correctness...
 Pre-warmup... kryo-opt wobly wobly-compact protobuf protostuff protobuf/protostuff thrift thrift-compact avro json/json-lib-databind json/jsonij-jpath
 [done]
 
-pre.                              create     ser   deser   total   size  +dfl
+pre.                                    create     ser   deser   total   size  +dfl
 kryo-opt                               64     658     864    1522    209   129
 wobly                                  43     886     536    1422    251   151
 wobly-compact                          43     903     569    1471    225   139
@@ -106,7 +106,7 @@ Checking correctness...
 Pre-warmup... java-manual kryo-manual protostuff-manual avro-generic json/jackson/manual json/protostuff-manual json/google-gson/manual json/json.simple/manual json/json-smart/manual/tree json/org.json/manual/tree json/argo-manual/tree smile/jackson/manual bson/mongodb xml/woodstox-manual xml/aalto-manual xml/xstream+c-woodstox xml/xstream+c-aalto xml/xstream+c-fastinfo xml/javolution xml/fastinfo-manual
 [done]
 
-pre.                              create     ser   deser   total   size  +dfl
+pre.                                    create     ser   deser   total   size  +dfl
 java-manual                            63     847     632    1480    255   147
 kryo-manual                            63     555     616    1171    211   131
 protostuff-manual                      63     465     711    1176    239   150
