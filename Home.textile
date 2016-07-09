@@ -23,15 +23,16 @@ Benchmarks serializers
 <li>no manual optimizations.</li>
 <li>schema is known in advance (pre registration or even class generation). (Not all might make use of that)</li>
 </ul>
-<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x374&chd=t:285,433,432,501,526,597,723,796,732,1173,913,1280,888,1417,1455,1149,887,1011|355,634,684,674,806,758,1082,1052,1147,718,1175,808,1238,758,731,1052,1329,1300&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,2311&chxr=1,0,2311&chxt=y,x&chxl=0:|smile%2Fjackson%2Fdatabind|json-col%2Fjackson%2Fdatabind|json%2Ffastjson%2Fdatabind|thrift|flatbuffers|cbor%2Fjackson%2Bafterburner%2Fdatabind|thrift-compact|smile%2Fjackson%2Bafterburner%2Fdatabind|protobuf|cbor-col%2Fjackson%2Fdatabind|msgpack%2Fdatabind|smile-col%2Fjackson%2Fdatabind|kryo-flat-pre|json%2Fdsl-platform|fst-flat-pre|minified-json%2Fdsl-platform|protostuff|colfer'/>
-<br clear='all' /><b>Size, Compressed size [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x374&chd=t:132,146,147,150,149,148,165,165,165,147,178,327,241,197,252,197,246,246|80,87,90,89,90,92,86,86,87,108,115,10,97,152,100,156,151,151&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,397&chxr=1,0,397&chxt=y,x&chxl=0:|cbor%2Fjackson%2Fdatabind|cbor%2Fjackson%2Bafterburner%2Fdatabind|minified-json%2Fdsl-platform|smile%2Fjackson%2Bafterburner%2Fdatabind|thrift|smile%2Fjackson%2Fdatabind|xml%2Fexi-manual|json-col%2Fjackson%2Fdatabind|scala%2Fsbinary|smile-col%2Fjackson%2Fdatabind|cbor-col%2Fjackson%2Fdatabind|fst-flat-pre|thrift-compact|protobuf|protostuff|colfer|msgpack%2Fdatabind|kryo-flat-pre'/>
+<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x374&chd=t:248,433,432,501,526,650,597,723,796,732,1173,913,1280,888,1417,1455,887,1058|395,634,684,674,806,695,758,1082,1052,1147,718,1175,808,1238,758,731,1329,1241&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,2299&chxr=1,0,2299&chxt=y,x&chxl=0:|json%2Ffastjson%2Fdatabind|json-col%2Fjackson%2Fdatabind|thrift|flatbuffers|cbor%2Fjackson%2Bafterburner%2Fdatabind|thrift-compact|smile%2Fjackson%2Bafterburner%2Fdatabind|protobuf|cbor-col%2Fjackson%2Fdatabind|msgpack%2Fdatabind|smile-col%2Fjackson%2Fdatabind|kryo-flat-pre|json-array%2Ffastjson%2Fdatabind|json%2Fdsl-platform|fst-flat-pre|minified-json%2Fdsl-platform|protostuff|colfer'/>
+<br clear='all' /><b>Size, Compressed size [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x374&chd=t:132,146,148,150,149,148,165,165,165,147,163,178,327,241,197,252,197,246|80,87,90,89,90,92,86,86,87,108,118,115,10,97,152,100,156,151&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,397&chxr=1,0,397&chxt=y,x&chxl=0:|cbor%2Fjackson%2Bafterburner%2Fdatabind|minified-json%2Fdsl-platform|smile%2Fjackson%2Bafterburner%2Fdatabind|thrift|smile%2Fjackson%2Fdatabind|xml%2Fexi-manual|json-col%2Fjackson%2Fdatabind|json-array%2Ffastjson%2Fdatabind|scala%2Fsbinary|smile-col%2Fjackson%2Fdatabind|cbor-col%2Fjackson%2Fdatabind|fst-flat-pre|thrift-compact|protobuf|protostuff|colfer|msgpack%2Fdatabind|kryo-flat-pre'/>
 <br clear='all' />
 <pre>                                   create     ser   deser   total   size  +dfl
-colfer                                 87     285     355     640    237   147
+colfer                                 49     248     396     643    238   148
 protostuff                             68     433     634    1067    239   150
 minified-json/dsl-platform             46     432     684    1116    353   197
 fst-flat-pre                           53     501     675    1175    251   165
 json/dsl-platform                      44     526     806    1332    485   261
+json-array/fastjson/databind           53     650     696    1345    281   163
 kryo-flat-pre                          54     597     758    1355    212   132
 smile-col/jackson/databind             54     723    1082    1805    252   165
 msgpack/databind                       54     796    1052    1848    233   146
@@ -42,8 +43,8 @@ thrift-compact                         97    1280     808    2088    240   148
 cbor/jackson+afterburner/databind      53     888    1239    2126    397   246
 flatbuffers                            56    1417     758    2175    432   226
 thrift                                 95    1455     731    2186    349   197
-json/fastjson/databind                 54    1149    1051    2201    486   262
 json-col/jackson/databind              53     887    1329    2216    293   178
+json/fastjson/databind                 53    1058    1241    2299    486   262
 smile/jackson/databind                 53    1011    1300    2311    338   241
 scala/sbinary                         442    1311    1069    2381    255   147
 capnproto                              55    1574     979    2553    400   204
@@ -100,11 +101,11 @@ Contains serializer(-configurations)
 <ul><li>Only cycle free tree structures. An object referenced twice will be serialized twice.</li>
 <li>schema is known in advance (pre registration, intermediate message description languages, class generation).</li>
 </ul>
-<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x254&chd=t:285,461,518,796,1173,1280,1417,1455,1574,1023,2842,4105|355,633,700,1052,718,808,758,731,979,1562,4622,5449&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,9554&chxr=1,0,9554&chxt=y,x&chxl=0:|bson%2Fjackson%2Fdatabind|hessian|cbor%2Fjackson%2Fdatabind|capnproto|thrift|flatbuffers|thrift-compact|protobuf|msgpack%2Fdatabind|protobuf%2Fprotostuff-runtime|protobuf%2Fprotostuff|colfer'/>
-<br clear='all' /><b>Size, Compressed size [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x254&chd=t:146,147,149,149,148,150,197,246,204,226,313,286|87,90,90,90,92,91,152,151,196,206,188,220&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,506&chxr=1,0,506&chxt=y,x&chxl=0:|bson%2Fjackson%2Fdatabind|hessian|flatbuffers|capnproto|cbor%2Fjackson%2Fdatabind|thrift|protobuf%2Fprotostuff-runtime|thrift-compact|protobuf|protobuf%2Fprotostuff|colfer|msgpack%2Fdatabind'/>
+<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x254&chd=t:248,461,518,796,1173,1280,1417,1455,1574,1023,2842,4105|395,633,700,1052,718,808,758,731,979,1562,4622,5449&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,9554&chxr=1,0,9554&chxt=y,x&chxl=0:|bson%2Fjackson%2Fdatabind|hessian|cbor%2Fjackson%2Fdatabind|capnproto|thrift|flatbuffers|thrift-compact|protobuf|msgpack%2Fdatabind|protobuf%2Fprotostuff-runtime|protobuf%2Fprotostuff|colfer'/>
+<br clear='all' /><b>Size, Compressed size [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x254&chd=t:146,148,149,149,148,150,197,246,204,226,313,286|87,90,90,90,92,91,152,151,196,206,188,220&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,506&chxr=1,0,506&chxt=y,x&chxl=0:|bson%2Fjackson%2Fdatabind|hessian|flatbuffers|capnproto|cbor%2Fjackson%2Fdatabind|thrift|protobuf%2Fprotostuff-runtime|thrift-compact|protobuf|protobuf%2Fprotostuff|colfer|msgpack%2Fdatabind'/>
 <br clear='all' />
 <pre>                                   create     ser   deser   total   size  +dfl
-colfer                                 87     285     355     640    237   147
+colfer                                 49     248     396     643    238   148
 protobuf/protostuff                    63     461     633    1094    239   149
 protobuf/protostuff-runtime            52     518     701    1218    241   150
 msgpack/databind                       54     796    1052    1848    233   146
@@ -124,16 +125,17 @@ bson/jackson/databind                  54    4105    5449    9554    506   286
 <ul><li>text format based. Usually can be read by anybody. Frequently inline schema inside data.</li>
 <li>Mixed regarding required preparation, object graph awareness (references).</li>
 </ul>
-<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x374&chd=t:432,526,723,732,1149,887,1353,1164,1426,2639,4667,4383,4404,6818,11375,10869,17163,6630|684,806,1082,1147,1052,1329,1633,1866,1963,4720,4403,9434,9418,10284,9891,18507,25436,56787&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,63417&chxr=1,0,63417&chxt=y,x&chxl=0:|json%2Fprotobuf|yaml%2Fjackson%2Fdatabind|json%2Fflexjson%2Fdatabind|xml%2Fexi-manual|json%2Fjavax-tree%2Fglassfish|xml%2FJAXB%2Faalto|xml%2Fxstream%2Bc|json%2Fgson%2Fdatabind|xml%2Fjackson%2Fdatabind|json%2Fjackson-jr%2Fdatabind|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json-col%2Fjackson%2Fdatabind|json%2Ffastjson%2Fdatabind|cbor-col%2Fjackson%2Fdatabind|smile-col%2Fjackson%2Fdatabind|json%2Fdsl-platform|minified-json%2Fdsl-platform'/>
-<br clear='all' /><b>Size, Compressed size [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x374&chd=t:165,165,178,327,197,255,243,261,261,263,263,262,259,244,253,273,260,286|86,87,115,10,156,213,226,224,224,222,222,224,227,243,235,230,245,397&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,683&chxr=1,0,683&chxt=y,x&chxl=0:|xml%2Fjackson%2Fdatabind|yaml%2Fjackson%2Fdatabind|json%2Fflexjson%2Fdatabind|json%2Fprotobuf|xml%2Fxstream%2Bc|json%2Fgson%2Fdatabind|json%2Ffastjson%2Fdatabind|json%2Fjson-lib%2Fdatabind|json%2Fjavax-tree%2Fglassfish|json%2Fjackson%2Fdatabind|json%2Fdsl-platform|json%2Fprotostuff-runtime|json%2Fjackson-jr%2Fdatabind|minified-json%2Fdsl-platform|xml%2Fexi-manual|json-col%2Fjackson%2Fdatabind|smile-col%2Fjackson%2Fdatabind|cbor-col%2Fjackson%2Fdatabind'/>
+<b>Ser Time+Deser Time (ns)</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x374&chd=t:432,526,650,723,732,887,1058,1353,1164,1426,2639,4667,4383,4404,6818,11375,10869,17163|684,806,695,1082,1147,1329,1241,1633,1866,1963,4720,4403,9434,9418,10284,9891,18507,25436&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,42599&chxr=1,0,42599&chxt=y,x&chxl=0:|yaml%2Fjackson%2Fdatabind|json%2Fflexjson%2Fdatabind|xml%2Fexi-manual|json%2Fjavax-tree%2Fglassfish|xml%2FJAXB%2Faalto|xml%2Fxstream%2Bc|json%2Fgson%2Fdatabind|xml%2Fjackson%2Fdatabind|json%2Fjackson-jr%2Fdatabind|json%2Fjackson%2Fdatabind|json%2Fprotostuff-runtime|json%2Ffastjson%2Fdatabind|json-col%2Fjackson%2Fdatabind|cbor-col%2Fjackson%2Fdatabind|smile-col%2Fjackson%2Fdatabind|json-array%2Ffastjson%2Fdatabind|json%2Fdsl-platform|minified-json%2Fdsl-platform'/>
+<br clear='all' /><b>Size, Compressed size [light] in bytes</b><br><img src='https://chart.googleapis.com/chart?cht=bhs&chs=600x374&chd=t:165,165,163,178,327,197,255,243,261,261,263,263,262,259,244,253,273,260|86,87,118,115,10,156,213,226,224,224,222,222,224,227,243,235,230,245&chco=5d99f9,4d89f9&chdlp=t&chbh=15&chds=0,505&chxr=1,0,505&chxt=y,x&chxl=0:|yaml%2Fjackson%2Fdatabind|json%2Fflexjson%2Fdatabind|json%2Fprotobuf|xml%2Fxstream%2Bc|json%2Fgson%2Fdatabind|json%2Ffastjson%2Fdatabind|json%2Fjson-lib%2Fdatabind|json%2Fjavax-tree%2Fglassfish|json%2Fjackson%2Fdatabind|json%2Fdsl-platform|json%2Fprotostuff-runtime|json%2Fjackson-jr%2Fdatabind|minified-json%2Fdsl-platform|xml%2Fexi-manual|json-col%2Fjackson%2Fdatabind|json-array%2Ffastjson%2Fdatabind|smile-col%2Fjackson%2Fdatabind|cbor-col%2Fjackson%2Fdatabind'/>
 <br clear='all' />
 <pre>                                   create     ser   deser   total   size  +dfl
 minified-json/dsl-platform             46     432     684    1116    353   197
 json/dsl-platform                      44     526     806    1332    485   261
+json-array/fastjson/databind           53     650     696    1345    281   163
 smile-col/jackson/databind             54     723    1082    1805    252   165
 cbor-col/jackson/databind              54     732    1147    1879    251   165
-json/fastjson/databind                 54    1149    1051    2201    486   262
 json-col/jackson/databind              53     887    1329    2216    293   178
+json/fastjson/databind                 53    1058    1241    2299    486   262
 json/protostuff-runtime                54    1353    1632    2986    469   243
 json/jackson/databind                  54    1164    1866    3030    485   261
 json/jackson-jr/databind               53    1426    1962    3389    468   255
@@ -225,7 +227,7 @@ fst                                    53    1511    1318    2830    316   203
 
 
 <pre>                                   create     ser   deser   total   size  +dfl
-colfer                                 87     285     355     640    237   147
+colfer                                 49     248     396     643    238   148
 kryo-manual                            54     462     524     986    211   131
 protostuff-manual                      58     406     660    1065    239   150
 protostuff                             68     433     634    1067    239   150
@@ -239,6 +241,7 @@ wobly                                  38     699     525    1224    251   151
 protostuff-runtime                     70     522     727    1249    241   151
 wobly-compact                          37     721     537    1258    225   139
 json/dsl-platform                      44     526     806    1332    485   261
+json-array/fastjson/databind           53     650     696    1345    281   163
 kryo-flat-pre                          54     597     758    1355    212   132
 java-manual                            53     729     636    1365    255   147
 protostuff-graph                       70     691     750    1441    239   150
@@ -257,10 +260,10 @@ thrift-compact                         97    1280     808    2088    240   148
 cbor/jackson+afterburner/databind      53     888    1239    2126    397   246
 flatbuffers                            56    1417     758    2175    432   226
 thrift                                 95    1455     731    2186    349   197
-json/fastjson/databind                 54    1149    1051    2201    486   262
 json-col/jackson/databind              53     887    1329    2216    293   178
 json/jackson/manual                    52    1039    1228    2267    468   253
 jboss-marshalling-river-ct-manual      53    1315     979    2294    289   167
+json/fastjson/databind                 53    1058    1241    2299    486   262
 smile/jackson/databind                 53    1011    1300    2311    338   241
 scala/sbinary                         442    1311    1069    2381    255   147
 capnproto                              55    1574     979    2553    400   204
@@ -332,6 +335,7 @@ wobly                              MANUAL_OPT      BINARY         FLAT_TREE  []
 protostuff-runtime                 ZERO_KNOWLEDGE  BINARY         FLAT_TREE  [] reflection                                               
 wobly-compact                      MANUAL_OPT      BINARY         FLAT_TREE  []                                                          
 json/dsl-platform                  CLASSES_KNOWN   JSON           FLAT_TREE  [] Serializes all properties with exact names.              
+json-array/fastjson/databind       ZERO_KNOWLEDGE  JSON           FLAT_TREE  []                                                          
 kryo-flat-pre                      CLASSES_KNOWN   BINARY         FLAT_TREE  [] no shared refs, preregistered classes                    
 java-manual                        MANUAL_OPT      BINARY         FLAT_TREE  []                                                          
 protostuff-graph                   CLASSES_KNOWN   BINARY         FULL_GRAPH [] graph + generated code                                   
@@ -350,10 +354,10 @@ thrift-compact                     CLASSES_KNOWN   BIN_CROSSLANG  FLAT_TREE  []
 cbor/jackson+afterburner/databind  ZERO_KNOWLEDGE  BINARY         FLAT_TREE  [] uses bytecode generation to reduce overhead              
 flatbuffers                        CLASSES_KNOWN   BIN_CROSSLANG  FLAT_TREE  []                                                          
 thrift                             CLASSES_KNOWN   BIN_CROSSLANG  FLAT_TREE  []                                                          
-json/fastjson/databind             ZERO_KNOWLEDGE  JSON           FLAT_TREE  []                                                          
 json-col/jackson/databind          ZERO_KNOWLEDGE  JSON           FLAT_TREE  [] uses positional (column) layout to eliminate use of names
 json/jackson/manual                MANUAL_OPT      JSON           FLAT_TREE  []                                                          
 jboss-marshalling-river-ct-manual  MANUAL_OPT      BINARY         FULL_GRAPH [] full graph preregistered classes, manual optimization    
+json/fastjson/databind             ZERO_KNOWLEDGE  JSON           FLAT_TREE  []                                                          
 smile/jackson/databind             ZERO_KNOWLEDGE  BINARY         FLAT_TREE  []                                                          
 scala/sbinary                      MISC            MISC           UNKNOWN    [] null                                                     
 capnproto                          CLASSES_KNOWN   BIN_CROSSLANG  FLAT_TREE  []                                                          
