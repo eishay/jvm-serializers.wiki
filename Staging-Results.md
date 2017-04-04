@@ -1,1 +1,1 @@
-{"mid":23,"sys_menu":{"creater":0,"mid":0,"mlevel":0,"mname":"菜单","pid":0,"sorder":0,"state":88},"test":"测试","xid":0}
+{}
