@@ -1,6 +1,6 @@
 The data value used in the benchmark:
 
-<pre>
+```java
 MediaContent {
 
    media = Media {
@@ -35,11 +35,11 @@ MediaContent {
    ]
 
 }
-</pre>
+```
 
 The data types ("?" indicates an optional value):
 
-<pre>
+```java
 record Image = {
    uri: String
    title: String?
@@ -70,4 +70,4 @@ record MediaContent = {
    images: List<Image>
    media: Media
 }
-</pre>
+```
