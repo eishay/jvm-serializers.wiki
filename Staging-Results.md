@@ -1,3 +1,4 @@
+```
 Checking correctness…
 [done]
 Pre-warmup… java-built-in hessian kryo protostuff-runtime avro-generic msgpack json/jackson/databind json/jackson/databind-strings json/jackson/db-afterburner json/google-gson/databind json/svenson-databind json/flexjson/databind json/fastjson/databind smile/jackson/databind smile/jackson/db-afterburner smile/protostuff-runtime bson/jackson/databind xml/xstream+c xml/jackson/databind-aalto
@@ -24,14 +25,6 @@ xml/xstreamc 62 6358 13208 13319 13516 19874 487 244
 xml/jackson/databind-aalto 62 2955 5332 5465 5584 8539 683 286
 
 
-
-
-
-
-
-
-
-
 Checking correctness…
 [done]
 Pre-warmup… kryo-opt wobly wobly-compact protobuf protobuf/activemq+alt protostuff protobuf/protostuff thrift thrift-compact avro json/json-lib-databind json/jsonij-jpath json/jsonpath/json.simple
@@ -50,14 +43,6 @@ avro 70 1245 1359 1597 1962 3207 221 133
 json/json-lib-databind 65 27469 86557 87133 86860 114329 485 263
 json/jsonij-jpath 66 28935 12774 12553 12674 41609 478 257
 json/jsonpath/json.simple 65 6201 237593 234558 234481 240682 495 269
-
-
-
-
-
-
-
-
 
 
 Checking correctness…
@@ -90,11 +75,4 @@ xml/xstreamc-woodstox 62 5176 10897 11034 11198 16374 525 273
 xml/xstream+c-aalto 63 4296 8299 8502 8638 12934 525 273
 xml/xstream+c-fastinfo 63 7986 8484 8663 8635 16620 345 264
 xml/javolution 63 7563 8153 8325 8445 16008 504 263
-
-
-
-
-
-
-
-
+```
